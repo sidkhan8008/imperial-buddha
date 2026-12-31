@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imperial Buddha</title>
+<meta name="claude:search" content="Website and portfolio of Imperial Buddha, a brand and design studio, in five chapters with three further pages, one of them animated results. Visitors fly through fourteen client projects, browse a black-and-white archive that turns to colour, choose services, follow an example weekly sixty-second story, and write an application. Cinematic, dark, with a bamboo forest, a stone Buddha and full-screen scroll scenes. Also: agency site, case studies, enquiry page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Imperial Buddha: one weather per chapter. Bamboo, storm, paper, silk, dawn, stars, snow, altar. Colour appears where you look. */
+:root{color-scheme:dark;--ink:#111;--paper:#fafaf7;--smoke:#a9a8a2;--copper:#c4703c;--serif:"Cormorant Garamond",Garamond,Georgia,serif;--sans:Manrope,"Helvetica Neue",Arial,sans-serif;--g:max(5vw,20px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,blockquote,figure{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1,h2,h3{font:400 clamp(38px,6.2vw,92px)/1 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+em,.i{font:italic 400 clamp(21px,2vw,29px)/1.3 var(--serif)}
+img{display:block;max-width:100%}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}a{color:inherit}
+:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+.band{padding:clamp(88px,13vw,190px) var(--g)}.paper{background:var(--paper);color:var(--ink);color-scheme:light}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:1px solid currentColor;border-radius:99px;font-weight:500;text-decoration:none;transition:background .3s,color .3s}
+.btn:hover,.btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}.paper .btn:hover,.paper .btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.txt{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#air{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;z-index:40;inset:0 0 auto;display:flex;align-items:center;gap:clamp(14px,2vw,32px);padding:14px var(--g);color:#fff;background:linear-gradient(#000d,#0007 55%,transparent);padding-bottom:26px!important;font-size:15px;pointer-events:none}
+.nav{transition:translate .45s cubic-bezier(.2,.7,.1,1)}.up .nav{translate:0 -100%}.nav:focus-within{translate:0 0!important}.onpaper .nav{padding-bottom:14px!important;color:var(--ink);background:var(--paper)}.nav>*{pointer-events:auto;min-height:44px;display:flex;align-items:center;text-decoration:none}.nav .mark{font:500 23px/1 var(--serif);margin-right:auto}
+.nav a:not(.mark):hover,.nav button:hover{text-decoration:underline;text-underline-offset:6px}
+.nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--copper);text-decoration-thickness:2px;text-underline-offset:8px}#menuBtn{display:none}#blink i{position:fixed;z-index:60;left:-10%;right:-10%;height:58%;background:#0a0a0a;transition:transform .42s cubic-bezier(.7,0,.2,1);pointer-events:none}#blink i:first-child{top:0;border-radius:0 0 50% 50%/0 0 16% 16%;transform:translateY(-102%)}#blink i:last-child{bottom:0;border-radius:50% 50% 0 0/16% 16% 0 0;transform:translateY(102%)}#blink.on i{transform:none}#menu{border:0;padding:72px var(--g) 32px;width:100%;height:100%;max-width:none;max-height:none;background:var(--ink);color:var(--paper)}
+#menu a{display:block;font:400 clamp(29px,min(8vw,6svh),50px)/1.28 var(--serif);text-decoration:none}#menu .x{position:absolute;top:14px;right:var(--g);min-height:44px}
+#menu p{margin-top:36px;color:var(--smoke)}
+@media(max-width:1230px){.nav a:not(.mark):not(.go){display:none}#menuBtn{display:flex}}
+</style>
+<canvas id="air" aria-hidden="true"></canvas>
+<header class="nav"><a class="mark" href="#top">Imperial Buddha</a><a href="#who">Who we are</a><a href="#work">Our work</a><a href="#build">How we build</a><a href="#universe">The universe</a><a href="#offer">What we offer</a><a href="#the-results">Results</a><a href="#your-brand-the-series">The Series</a><a href="#what-the-house-believes">The house</a><a class="go" href="#apply">Apply</a><button id="menuBtn">Menu</button></header>
+<dialog id="menu" aria-label="Menu"><button class="x">Close</button><a href="#who">Who we are</a><a href="#work">Our work</a><a href="#build">How we build</a><a href="#universe">The universe</a><a href="#offer">What we offer</a><a href="#the-results">The results</a><a href="#your-brand-the-series">Your Brand, the Series</a><a href="#what-the-house-believes">What the house believes</a><a href="#apply">Apply</a><p>hello@imperialbuddha.com</p></dialog>
+<div id="blink" aria-hidden="true"><i></i><i></i></div>
+
+<main>
+<div class="page" id="p-home">
+<style>
+#top{height:320vh}#lid{position:absolute;inset:0;animation:wake 2.6s cubic-bezier(.7,0,.15,1) both}
+@keyframes wake{from{clip-path:ellipse(75% 0% at 50% 42%)}35%{clip-path:ellipse(80% 9% at 50% 42%)}48%{clip-path:ellipse(80% 4% at 50% 42%)}to{clip-path:ellipse(140% 130% at 50% 42%)}}
+#top .bg{object-position:48.2% 0;transform-origin:48.2% calc(max(100svh,56.25vw)*.18);will-change:transform}
+#top .veil{position:absolute;inset:0;background:linear-gradient(transparent 45%,#0c0f0dcc 88%)}
+#title{position:absolute;left:var(--g);right:var(--g);bottom:clamp(34px,6vh,70px)}#title h1{font-size:clamp(58px,12.4vw,226px);line-height:.86;margin-left:-.04em}
+#title p{margin-top:clamp(14px,2vw,26px)}
+#koan{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:var(--g);opacity:0;pointer-events:none}
+cite{display:block;margin-top:24px;font:400 15px var(--sans);color:#d5d5cf}#koan p{font:400 clamp(30px,4.6vw,68px)/1.1 var(--serif);max-width:15em;text-wrap:balance}
+</style>
+<section id="top" data-w="leaf"><div class="pin">
+  <div id="lid"><img class="bg" id="heroImg" src="img/ib-hero.jpg" alt="A stone Buddha, eyes closed, in a bamboo forest. A woman in copper silk looks back at you." fetchpriority="high"><div class="veil"></div>
+    <div id="title"><h1>Imperial Buddha</h1><p class="i">For the few who would rather be unforgettable.</p></div></div>
+  <blockquote id="koan"><p>What you decide about life decides about you.</p><cite>Imperial Buddha</cite></blockquote>
+</div></section>
+
+<style>
+#who{display:grid;gap:clamp(40px,7vw,110px)}#who h2{font-size:clamp(46px,9.6vw,168px);line-height:.92;max-width:9.5em}
+#who h2 span{transition:opacity .5s}.dim span{opacity:.14}.dim span.on{opacity:1}
+#who div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 6vw;max-width:1040px;margin-left:auto}
+</style>
+<section class="band paper" id="who">
+  <p class="ch"><b>I</b>Who we are</p><h2 id="words">We don’t do logos. We build universes.</h2>
+  <div><p>A logo is a signature. We build the whole world it’s signed on: the myth, the people in it, the way it speaks, the objects you carry home, the rituals you’re invited to, and the way the machines describe it when someone asks.</p>
+  <p class="i">Universes people want to step into, belong to and never forget. Universes everyone else can’t stop talking about.</p></div>
+</section>
+
+<style>
+#two{position:relative;overflow:hidden;min-height:115vh;display:grid;align-content:end}#two .bg{object-position:46% 50%;height:118%;filter:brightness(1.4);will-change:transform}#two::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101312b0 15%,transparent 42%),linear-gradient(transparent 38%,#101312d9 78%)}
+#two>div{position:relative;z-index:2}#two h2{font-size:clamp(50px,8.6vw,150px);line-height:.9;max-width:4.6em}
+#two .t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 7vw;max-width:980px;margin-top:clamp(36px,5vw,72px)}#two .t p+p{margin-top:14px}#two .i{line-height:1.42}
+#eyes{display:grid;grid-template-columns:1fr 1fr}#eyes>div{padding:clamp(64px,11vw,170px) var(--g)}#eyes svg{width:clamp(76px,9vw,140px);display:block;margin-bottom:clamp(24px,3vw,44px);overflow:visible}#eyes path{fill:none;stroke:currentColor;stroke-width:.8}#eyes h2{font-size:clamp(34px,5.4vw,88px)}#eyes p{margin-top:18px;max-width:38ch}
+@media(max-width:560px){#two .t,#eyes{grid-template-columns:1fr}}
+</style>
+<section class="band" id="two" data-w="none"><img class="bg" id="mistI" src="img/ib-mist.jpg" alt="A woman in green silk walking between temple pillars into mist" loading="lazy"><div>
+  <h2>The master of two empires.</h2>
+  <div class="t"><div><p>The Imperial is the physical universe: silk, steel, status and the perfect cut.</p><p>The Buddha is the spiritual universe: stillness, breath and the space between two thoughts.</p><p>Imperial Buddha has mastered both, and found the balance where one dresses the other.</p></div>
+  <p class="i">Couture on the outside.<br>A monastery within.<br>Wears the crown lightly,<br>and the robe sharply.<br>Knows that all is nothing,<br>and nothing is all.</p></div>
+</div></section>
+<section id="eyes"><div class="paper"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M2 13Q22 -3 42 13Q22 27 2 13"/><circle cx="22" cy="12.5" r="5.4" fill="currentColor"/></svg><h2>One eye open. We watch everything.</h2><p>Culture, markets, data, AI, the next thing before it has a name. Nothing gets past us.</p></div>
+<div><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M2 11Q22 27 42 11M10 17l-3 5M17 19.5l-1 5.5M27 19.5l1 5.5M34 17l3 5"/></svg><h2>One eye closed. We listen inward.</h2><p>Instinct, memory, soul. The part of a brand no dashboard can measure, and no competitor can copy.</p></div></section>
+
+<style>
+.ch{display:flex!important;gap:14px;align-items:baseline;font:italic 400 clamp(21px,2vw,29px)/1.2 var(--serif)!important;letter-spacing:0;margin:0 0 clamp(18px,2.4vw,34px)}.ch b{font-style:normal;font-weight:400;color:var(--copper)}#who{gap:0}#who h2{margin-bottom:clamp(40px,7vw,110px)}#flightT .ch{justify-content:center}#build .ch{position:absolute;z-index:3;left:var(--g);top:clamp(84px,13vh,130px)}
+</style>
+
+
+<style>
+#flight{height:1050vh;background:var(--ink)}#flight .pin{background:var(--c,#111);transition:background 1.1s;perspective:1000px}
+#flight .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,transparent,#0009 130%)}
+#tunnel{position:absolute;inset:0;transform-style:preserve-3d}
+#tunnel button{position:absolute;left:50%;top:46%;width:clamp(230px,44vw,760px);will-change:transform,opacity;backface-visibility:hidden}
+#tunnel img{width:100%;height:auto;max-height:66vh;object-fit:cover}
+#flight h2{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(50px,10vw,170px);line-height:.92;pointer-events:none}
+#cap{position:absolute;left:var(--g);right:var(--g);bottom:clamp(20px,4vh,44px);display:flex;gap:20px;align-items:end;justify-content:space-between;opacity:0;text-shadow:0 1px 24px #0008}
+#cap b{display:block;font:400 clamp(40px,7.4vw,120px)/.9 var(--serif);letter-spacing:-.02em}#cap p{margin-top:12px;max-width:44ch}#cap .btn{flex:none;text-shadow:none}
+@media(max-width:600px){#tunnel button{width:66vw}#cap{display:block}#cap .btn{margin-top:14px}}
+</style>
+<section id="flight" data-w="spark" aria-label="Fourteen projects, quickly"><div class="pin" id="sky">
+  <h2 id="flightT"><span class="ch"><b>II</b>Our work</span>Fourteen worlds.<br>One breath.</h2><div id="tunnel"></div>
+  <div id="cap" aria-live="off"><div><b id="capN"></b><p id="capL"></p></div><a class="btn" href="#work">Skip to the archive</a></div>
+</div></section>
+<div class="slot" id="slotH">
+<div id="results">
+<style>
+#rin{display:grid;align-content:center;min-height:86vh;min-height:86svh;padding:80px var(--g);background:#0d1713}#rin h2{font-size:min(9vw,16.5svh);line-height:.94;max-width:8.4em}#rin p{margin-top:26px;max-width:50ch;color:#c5cdc7}
+#res{height:600vh}#r-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:var(--c,#10261e);transition:background .9s;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;gap:0 4vw;padding:max(5svh,40px) var(--g) min(3.4svh,30px)}
+#r-pin::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 45%,#ffffff14,transparent 46%)}#r-pin>*{position:relative}
+#r-tx{align-self:center}#r-tx h2{font-size:clamp(36px,min(4.6vw,8svh),76px);line-height:1;margin-bottom:min(2.6svh,24px)}#r-tx h3{font-size:clamp(24px,min(2.6vw,4.6svh),42px);color:#ffffffd8}#r-big{font:400 min(13vw,27svh)/.86 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums;margin:min(3svh,26px) 0 14px -.03em;white-space:nowrap}#r-big.say{font-size:min(6.6vw,13.5svh);line-height:.94;letter-spacing:-.02em;white-space:normal;max-width:6.4em;margin-bottom:min(3svh,26px)}
+#r-unit{max-width:34ch}#r-four{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:min(3.4svh,30px)}#r-four button{display:flex;align-items:center;gap:10px;min-height:48px}#r-four img{width:46px;height:46px;border-radius:50%;object-fit:cover}#r-four b{display:block;font:400 25px/1 var(--serif);font-variant-numeric:lining-nums}#r-four span span{font-size:14px;color:#ffffffc4}#r-four button:hover span span{text-decoration:underline}
+#r-gx{min-height:0}#r-gx svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;overflow:visible}#r-gx svg.on{opacity:1;visibility:visible}#r-gx text{font:500 15px var(--sans);fill:#fff}
+#r-rail{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-top:min(2svh,18px)}#r-rail button{display:flex;align-items:center;gap:12px;min-height:50px;padding-top:10px;border-top:1px solid #fff4;position:relative;color:#ffffffa8;font-size:15px}#r-rail button::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:#fff;transform-origin:0 0;transform:scaleX(var(--p,0))}#r-rail [aria-current=true]{color:#fff}#r-rail svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#bloom{min-height:100vh;min-height:100svh;padding:max(6svh,56px) var(--g);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:min(3svh,30px) 5vw;align-items:center}#bloom .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;justify-content:space-between}#bloom h2{font-size:min(5.6vw,10svh)}#bloom .hd p{max-width:42ch;color:#4b4a45}
+#r-lot{display:block;width:100%;max-height:min(46svh,460px);overflow:visible}#r-lot text{font:500 24px var(--sans);fill:#4b4a45}.ptl{transition:transform .9s cubic-bezier(.2,.8,.2,1);transform:scale(var(--k));transform-origin:0 0}
+#r-sum{margin-top:12px;min-height:8.2em}#r-sum b{display:block;font:400 clamp(26px,2.6vw,40px)/1.05 var(--serif)}#r-sum .txt{font-weight:600}
+#r-buds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}#r-buds button{padding:8px 4px 10px;text-align:center;border-radius:14px;transition:background .3s;align-self:stretch}#r-buds button:hover{background:#efeee8}#r-buds [aria-current=true]{background:#e6e3da}#r-buds svg{display:block;width:100%;height:min(17svh,130px);overflow:visible}#r-buds span{display:block;font:400 clamp(16px,1.25vw,20px)/1.1 var(--serif);margin-top:8px}
+@media(max-width:820px){#r-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;padding-top:24px}#r-gx{order:-1}#r-big{font-size:min(24vw,15svh)}#r-big.say{font-size:min(12.5vw,7.6svh)}#r-tx{min-height:36svh}#r-four{gap:6px 14px;display:grid;grid-template-columns:1fr 1fr}#r-four img{width:38px;height:38px}#r-four b{font-size:21px}#r-rail button{justify-content:center}#r-rail button span{display:none}#r-pin::before{background:radial-gradient(circle at 50% 28%,#ffffff14,transparent 50%)}#bloom{grid-template-columns:minmax(0,1fr)}#r-buds{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));order:3}#r-buds svg{height:84px}#r-lot{max-height:300px}}
+</style>
+<section id="rin" data-w="none"><h2>One eye on the beauty. One eye on the numbers.</h2><p>Five signs that a universe is working. We watch every one of them.</p></section>
+<section id="res" data-w="none"><div id="r-pin"><div id="r-tx"><h2>Our Results</h2><h3 id="r-mN"></h3><p id="r-big"></p><p id="r-unit"></p><div id="r-four"></div></div><div id="r-gx" role="img"></div><div id="r-rail"></div></div></section>
+<section class="paper" id="bloom"><div class="hd"><h2>Every world blooms differently.</h2><p>One flower for each patron. Every petal is something we built for them. Choose a flower to read it.</p></div>
+  <div><svg id="r-lot" viewBox="-350 -250 700 500" role="img" aria-labelledby="r-sum"></svg><div id="r-sum"></div></div><div id="r-buds"></div></section>
+</div></div>
+
+
+<style>
+#strike{height:270vh;background:var(--paper)}#strike .under{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--ink);background:var(--paper)}
+#strike .under h2{font-size:clamp(76px,19vw,350px);line-height:.8}
+.half{position:absolute;inset:0;will-change:transform}.half .bg{object-position:80% 50%}#hA{clip-path:polygon(0 0,62.05% 0,38.05% 100%,0 100%)}#hB{clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
+#cut{position:absolute;inset:0;width:100%;height:100%}#cut line{stroke:#fff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
+#sun{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);max-width:min(80vw,11em);font:400 clamp(32px,4.4vw,72px)/1.06 var(--serif)}
+@media(max-width:900px){#sun{top:auto;bottom:4vh;transform:none}.half::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#0b100ee0 75%)}}
+</style>
+<section id="strike" data-w="leaf"><div class="pin">
+  <div class="under"><h2 aria-hidden="true">The work</h2></div>
+  <div class="half" id="hA"><img class="bg" src="img/ib-forest.jpg" alt="" loading="lazy"></div>
+  <div class="half" id="hB"><img class="bg" src="img/ib-forest.jpg" alt="A swordswoman leaping through falling bamboo leaves" loading="lazy"></div>
+  <blockquote id="sun">If one can’t see past one’s colour, one is probably colour blind.<cite>Imperial Buddha</cite></blockquote>
+  <svg id="cut" aria-hidden="true"><line x1="62%" y1="0" x2="38%" y2="100%" pathLength="1"/></svg>
+</div></section>
+
+<style>
+#work{padding-top:clamp(64px,6vw,100px);overflow-x:clip}.wh{display:flex;flex-wrap:wrap;gap:4px 30px;align-items:center;justify-content:space-between;margin-bottom:10px}.wh h2{font-size:clamp(40px,5vw,76px)}
+.bar{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1113}
+.tabs{display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none;min-height:44px;font:400 clamp(19px,1.9vw,27px)/1 var(--serif);color:#6b6a65}.tabs button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.tabs sup{font:500 13px var(--sans);margin-left:3px}
+#eye{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500}#eye svg{width:44px;height:26px;overflow:visible}#eye path,#eye circle{fill:none;stroke:currentColor;stroke-width:1.6;transition:.5s}#eye circle{fill:currentColor}
+.shut #eye .up{d:path("M2 13Q22 27 42 13")}.shut #eye circle{r:0;opacity:0}.shut #eye .lash{opacity:1}#eye .lash{opacity:0}
+#lead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;min-height:52px;padding:4px 0}#lead p{max-width:80ch}
+/* the row: rounded cards that scroll sideways, bleeding off the right edge */
+#grid{--w:clamp(250px,min(26.4vw,52svh),480px);display:flex;gap:clamp(14px,1.4vw,22px);margin-inline:calc(-1*var(--g));padding:10px var(--g) 14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none;overscroll-behavior-x:contain}#grid::-webkit-scrollbar{display:none}
+.tile{flex:none;width:var(--w);scroll-snap-align:start;text-align:center;view-transition-class:tile}.tile[hidden]{display:none}.tile .f{position:relative;display:block;aspect-ratio:.94;border-radius:clamp(22px,2vw,30px);overflow:hidden;isolation:isolate;background:#111;transition:transform .5s cubic-bezier(.2,.7,.1,1)}.tile:hover .f{transform:scale(1.015)}
+.tile:focus-visible{outline:0}.tile:focus-visible .f{outline:2px solid var(--copper);outline-offset:4px}
+.tile img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:filter .7s,transform 1.4s cubic-bezier(.2,.7,.1,1),opacity .7s}
+.tile:hover img,.tile:focus-visible img,.tile.lit img{filter:none}
+.tile .th{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:9%;color:var(--paper);font:italic 400 clamp(23px,2.5vw,40px)/1.15 var(--serif);opacity:0;transition:opacity .7s}
+.shut .tile img{opacity:0;transform:scale(1.08)}.shut .tile .th{opacity:1}
+.tile .n{display:block;padding:22px 8px 0}.tile .n b{display:block;font:500 clamp(26px,2.2vw,36px)/1.05 var(--serif)}.tile .n i{display:block;margin-top:8px;font-style:normal;font-weight:600;font-size:16px;line-height:1.35}.tile .n span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:#5d5c57;text-wrap:balance}
+#step{display:flex;justify-content:flex-end;gap:12px;margin-top:22px}#step button{width:48px;height:48px;border-radius:50%;background:#e6e3da;display:grid;place-items:center;transition:background .3s,opacity .3s}#step button:hover:enabled{background:#d6d2c6}#step button:disabled{opacity:.4;cursor:default}#step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#step[hidden]{display:none}
+@media(max-width:700px){#grid{--w:min(76vw,340px)}}
+::view-transition-group(*){animation-duration:.6s}
+</style>
+<section class="paper" id="work" style="padding-inline:var(--g);padding-bottom:clamp(90px,12vw,180px)">
+  <div class="wh"><h2>Our work</h2><button id="eye" aria-pressed="false"><svg viewBox="0 0 44 26" aria-hidden="true"><path class="up" d="M2 13Q22 -3 42 13"/><path d="M2 13Q22 27 42 13"/><circle cx="22" cy="12.5" r="5"/><path class="lash" d="M12 19l-3 5M22 21v5M32 19l3 5"/></svg><span id="eyeT">One eye open: the look</span></button></div>
+  <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Discipline"></div></div>
+  <div id="lead"><p id="leadT"></p><button class="txt" id="leadB"></button></div>
+  <div id="grid" role="group" aria-label="Projects, scroll sideways"></div>
+  <div id="step"><button aria-label="Previous projects" data-d="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button><button aria-label="More projects" data-d="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button></div>
+</section>
+
+<style>
+#build{height:300vh}#build .pin{background:#050505}#build .bg{object-position:72% 40%}#build .low{filter:brightness(.13) saturate(.4)}#build .lit{position:absolute;inset:0;clip-path:circle(9vmax at 70% 42%)}
+#build blockquote{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);max-width:min(84vw,9.6em);font:400 clamp(38px,5.6vw,96px)/1.02 var(--serif);text-shadow:0 0 40px #000c}
+@media(max-width:900px){#build blockquote{top:auto;bottom:7vh;transform:none}#build .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#050505e6 85%)}#build blockquote{z-index:2}}
+#ways{background:#050505}#ways ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 5vw;margin-top:clamp(40px,6vw,84px)}#ways li{border-top:1px solid #fff5;padding-top:20px}#ways h3{font-size:clamp(30px,3.2vw,50px);line-height:1.02}#ways li p{margin-top:16px;color:#c9c8c4;max-width:40ch}
+@media(max-width:640px){#ways ol{grid-template-columns:1fr}}
+</style>
+<section id="build" data-w="star"><div class="pin"><p class="ch"><b>III</b>How we build brands</p><img class="bg low" src="img/ib-silk.jpg" alt="" loading="lazy"><div class="lit" id="lit"><img class="bg" src="img/ib-silk.jpg" alt="A couturier drawing copper silk across a table by window light" loading="lazy"></div>
+  <blockquote>If thoughts are dark matter, does it matter if one has dark thoughts?<cite>Imperial Buddha</cite></blockquote></div></section>
+<section class="band" id="ways"><h2>Three ways of seeing a brand.</h2><ol>
+  <li><h3>The quantum physics of the soul</h3><p>Everything is energy before it is form. We begin with the unseen: the intention, the feeling, the frequency a brand gives off before anyone reads a word. Get that right and the rest arranges itself.</p></li>
+  <li><h3>A discerning taste for the material</h3><p>Silk or satin, serif or sans, matte or gloss, the weight of a box in the hand. We are ruthless about things, because people judge with their fingertips first.</p></li>
+  <li><h3>A worldly view</h3><p>We know how a brand reads in a duty-free hall, a majlis, a Mayfair dinner and an AI answer, and we build for all of them.</p></li></ol></section>
+
+<style>
+#ritual{height:520vh}#ritual .bg{width:170%;max-width:none;object-position:50% 40%;will-change:transform}
+#ritual .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1016d9,#0c101666 45%,transparent 75%),linear-gradient(transparent 40%,#0c1016cc)}
+#climb{position:absolute;z-index:2;inset:0;display:flex;align-items:end;width:max-content;padding:0 var(--g) 7vh;will-change:transform}
+#climb>*{width:min(78vw,520px);margin-right:clamp(40px,9vw,150px);flex:none;text-shadow:0 1px 26px #000b}
+#climb h2{width:min(84vw,820px);font-size:clamp(50px,8.4vw,140px);line-height:.9}#climb h3{font-size:clamp(38px,4.8vw,74px)}#climb p{margin-top:16px;max-width:36ch;font-size:17px}
+#climb b{display:block;font:400 clamp(22px,2vw,30px)/1 var(--serif);margin-bottom:10px;color:#f0c795}
+</style>
+<section id="ritual" data-w="none"><div class="pin"><img class="bg" id="peak" src="img/ib-mount.jpg" alt="A stair climbing a mountain above the clouds to a golden temple" loading="lazy">
+  <div id="climb"><h2>How a universe is born.</h2>
+  <div><b>I</b><h3>The Listening</h3><p>We sit with you, and your silences, until we hear what the brand already is.</p></div>
+  <div><b>II</b><h3>The Myth</h3><p>The story, the characters and the world they live in.</p></div>
+  <div><b>III</b><h3>The Code</h3><p>Five words, the look, the tongue, and The Scroll that holds them.</p></div>
+  <div><b>IV</b><h3>The Making</h3><p>The face, the objects, the website, the rituals.</p></div>
+  <div><b>V</b><h3>The Happen</h3><p>The launch that feels inevitable, then Counsel for as long as you need it.</p></div></div>
+</div></section>
+
+<style>
+/* the universe: one brush stroke draws an infinity sign, then parts into the eight things that make a brand */
+#universe{height:580vh}#universe .pin{min-height:500px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:min(2.4svh,22px);padding:min(5svh,52px) var(--g) min(3.4svh,30px)}
+#uPh{position:absolute;inset:0;overflow:hidden;background:var(--ink)}#uPh img{position:absolute;left:0;top:0;max-width:none;will-change:transform}#uPh::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0ae0,#0a0a0a99 24%,transparent 52%)}
+#uHd{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 5vw;align-items:end;transition:color .35s}#uHd.w{color:var(--paper)}#uHd .ch{grid-column:1/-1;margin:0 0 min(1.4svh,12px)}#uHd h2{font-size:clamp(34px,min(4.3vw,8.4svh),72px)}#uHd>p:last-child{max-width:36ch;padding-bottom:.4em}
+#uSt{position:relative;align-self:center;justify-self:center;width:min(100%,calc((100svh - 190px)*2.4));aspect-ratio:2.4}#uSt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#uSt .sg{fill:#14120f;transition:fill .45s}#uSt.go .sg{cursor:pointer}#uSt.go g:hover>.sg{fill:#5a3520}#uSt g.on>.sg,#uSt g.on:hover>.sg{fill:var(--copper)}#uSt .hr{stroke:#14120f;fill:none;stroke-linecap:round;pointer-events:none;transition:stroke .45s}#uSt g.on>.hr{stroke:var(--copper)}#uSt .dry{stroke:var(--paper);fill:none;stroke-linecap:round;pointer-events:none}#uBr{pointer-events:none}
+#uLb{list-style:none}#uLb li{position:absolute;width:max-content;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;transition-delay:calc(var(--i)*60ms)}.go #uLb li{opacity:1;visibility:visible}
+#uLb button{display:block;min-height:44px;text-align:inherit;color:#5d5c57;transition:color .3s;font-size:14px;line-height:1.3}#uLb b{display:block;font:500 clamp(21px,1.85vw,28px)/1.05 var(--serif);color:#2b2925}#uLb button:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}#uLb [aria-current=true],#uLb [aria-current=true] b{color:#97491b}
+#uTx>div{position:absolute;top:50%;transform:translate(-50%,-50%);width:20.5%;text-align:center;opacity:0;transition:opacity .4s}.go #uTx>div{opacity:1}#uTx .l{left:28.4%}#uTx .r{left:71.4%}
+#uTx i{display:block;font:400 clamp(17px,1.4vw,21px)/1 var(--serif);color:#97491b}#uTx b{display:block;font:400 clamp(30px,3.3vw,52px)/1 var(--serif);margin:8px 0 6px}#uTx small{font-size:16px;font-weight:600}#uTx p{font-size:clamp(14.5px,1.2vw,18px);line-height:1.45;color:#3b3a36;text-wrap:balance}
+@media(max-width:820px){#universe .pin{grid-template-rows:auto auto;align-content:start;gap:min(3svh,26px);padding-top:max(24px,4svh)}#uHd{grid-template-columns:minmax(0,1fr)}#uHd h2{font-size:clamp(34px,min(9.4vw,6svh),60px)}#uHd>p:last-child{margin-top:10px;padding:0}
+ #uSt{width:100%;max-width:600px;aspect-ratio:auto;display:grid;gap:min(2.4svh,20px)}#uSt svg{position:static;height:auto;aspect-ratio:960/500}
+ #uTx{min-height:178px}#uTx>div{position:static;transform:none;width:auto;text-align:left}#uTx b{font-size:38px}#uTx b,#uTx small{margin:4px 0 0}#uTx p{font-size:16px;margin-top:8px;max-width:38ch}
+ #uLb{order:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 8px}#uLb li{position:static!important;width:auto;transform:none!important;text-align:left!important}#uLb button{width:100%;border-top:1px solid #1113;font-size:0}#uLb b{font-size:clamp(18px,5vw,23px)}#uLb b span{display:none}#uLb [aria-current=true]{border-color:var(--copper)}}
+</style>
+<section class="paper" id="universe"><div class="pin"><div id="uPh"><img id="brush" src="img/ib-brush.jpg" alt="A hand drawing one stroke of ink with a brush"></div>
+  <div id="uHd"><p class="ch"><b>IV</b>The universe</p><h2>A brand is eight parts, drawn as one line.</h2><p>This is everything we build with you. Take one part away and the line breaks.</p></div>
+  <div id="uSt"><svg id="uSv" viewBox="0 50 1200 500" aria-hidden="true"><g id="uIn"></g><g id="uBr"><path d="M0 0C-15-12-23-34-17-58L10-63C16-38 9-14 0 0Z" fill="#14120f"/><path d="M-18-57L11-63L7-88L-20-82Z" fill="#2c1a12"/><path d="M-19-82L6-87L-22-262Q-31-270-38-259Z" fill="#6b3f26"/><path d="M-6-86L0-87L-26-262L-31-262Z" fill="#a56b45" opacity=".6"/></g></svg>
+    <div id="uTx" aria-hidden="true"><div class="l"><i id="uNo"></i><b id="uNa"></b><small id="uPl"></small></div><div class="r"><p id="uDe"></p></div></div><ul id="uLb"></ul></div><dl class="sr" id="uDl"></dl>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5vw}.next{margin-top:44px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+/* what we offer: choose on the left, see the work on the right, all on one screen */
+#offer{background:#0d1512}
+#desk{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr);gap:min(3.4svh,34px) 5vw;height:100vh;height:100svh;min-height:590px;padding:min(5svh,54px) var(--g) min(4svh,40px)}
+#desk .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 34px}#desk .ch{margin:0;flex-basis:100%}#desk h2{font-size:min(5vw,8.6svh)}#desk .hd>p:not(.ch){color:#b6bdb6}#sA{margin-left:auto;min-height:0;font-size:16px}
+#svc{display:flex;flex-direction:column;min-height:0}#svc li{flex:1 1 0;min-height:44px;max-height:92px;border-top:1px solid #fff2}#svc li:last-of-type{border-bottom:1px solid #fff2}
+#svc button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;height:100%;min-height:44px;font:400 clamp(21px,min(2.35vw,3.9svh),44px)/1 var(--serif);color:#a3aea6;transition:color .25s,padding .4s cubic-bezier(.2,.7,.1,1)}
+#svc button:hover{color:#fff}#svc button[aria-current=true]{color:#fff;padding-left:18px;background:linear-gradient(90deg,#ffffff12,transparent)}
+#svc span{flex:none;font:500 14px/1 var(--sans);color:#e3a27c}
+#desk .nxt{display:flex;align-items:center;padding-top:14px}
+#show{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:min(1.8svh,16px);min-height:0}
+#stage{position:relative;display:block;width:100%;min-height:0;overflow:hidden;background:#111}#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#stage img.tall{object-position:50% 0;animation:ring .8s cubic-bezier(.2,.7,.1,1) both,skim 16s ease-in-out 1.2s infinite alternate}@keyframes skim{to{object-position:50% 62%}}
+#stage img.in{animation:ring .8s cubic-bezier(.2,.7,.1,1) both}#stage img.in.tall{animation:ring .8s cubic-bezier(.2,.7,.1,1) both,skim 16s ease-in-out 1.2s infinite alternate}@keyframes ring{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+#cap2{position:absolute;z-index:4;inset:auto 0 0;display:flex;align-items:end;justify-content:space-between;gap:16px;padding:80px 22px 20px;background:linear-gradient(transparent,#000d)}#cap2 b{display:block;font:400 clamp(26px,min(3vw,5svh),48px)/1 var(--serif)}#cap2 small{display:block;font-size:15px;color:#e2e2dc;margin-top:4px}
+#cap2 .btn{flex:none;min-height:44px;background:var(--paper);color:var(--ink);border-color:var(--paper);padding:0 20px;font-size:15px}#stage:hover .btn{background:var(--copper);border-color:var(--copper);color:#fff}
+#thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#thumbs button{min-width:0}#thumbs img{width:100%;height:min(9.4svh,104px);object-fit:cover;opacity:.55;transition:opacity .25s}#thumbs button:hover img,#thumbs [aria-current=true] img{opacity:1}#thumbs [aria-current=true] img{outline:2px solid var(--paper);outline-offset:2px}#thumbs span{display:block;margin-top:7px;font-size:13px;line-height:1.25;color:#b6bdb6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#thumbs [aria-current=true] span{color:#fff}
+#act{display:flex;align-items:center;gap:10px 14px;justify-content:space-between}#act p{font-size:15px;line-height:1.4;color:#d3d8d2;flex:1 1 0}#act .btn{flex:none}#act .btn[aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#fff}
+@media(min-width:861px) and (min-height:590px){#offer{height:135vh;height:135svh}#desk{position:sticky;top:0}}
+@media(max-width:1180px) and (min-width:861px){#act{flex-wrap:wrap}#act p{flex-basis:100%}}
+@media(max-width:860px){#desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);height:auto;min-height:100svh;gap:14px;padding-block:64px 24px}#desk .side{margin-inline:calc(var(--g)*-1);min-width:0}#desk h2{font-size:clamp(34px,8.6vw,60px)}
+ #svc{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:0 var(--g);gap:8px;scroll-padding:var(--g)}#svc li{flex:none;border:0!important}#svc button{height:46px;padding:0 18px!important;border:1px solid #fff5;border-radius:99px;font-size:21px;white-space:nowrap}#svc button[aria-current=true]{background:var(--paper);color:var(--ink)}#svc button[aria-current=true] span{color:#8a4418}#desk .nxt{display:none}
+ #show{grid-template-rows:minmax(300px,1fr) auto auto}#act{flex-wrap:wrap}#act p{flex-basis:100%}}
+@media(max-width:480px){#thumbs span{display:none}#thumbs img{height:58px}#cap2{padding:70px 14px 14px}#cap2 .btn{padding:0 15px}#act .btn{flex:1 1 0;justify-content:center;padding:0 10px;white-space:nowrap}#sA{margin-left:0;min-height:30px}}
+@media(max-width:640px){#apply .cols{grid-template-columns:1fr}}
+</style>
+<section id="offer" data-w="none"><div id="desk">
+  <div class="hd"><p class="ch"><b>V</b>What we offer</p><h2>What shall we build?</h2><p>Choose a service to see the work behind it.</p><a class="txt" id="sA" href="#work"></a></div>
+  <div class="side" style="display:flex;flex-direction:column;min-height:0"><ul id="svc" style="flex:1" aria-label="Services"></ul><div class="nxt"><a class="txt" href="#doors">See prices and ways to begin</a></div></div>
+  <div id="show"><button id="stage"><span id="cap2"><span><b id="sN"></b><small id="sS"></small></span><span class="btn" id="sB">See the project</span></span></button>
+    <div id="thumbs"></div>
+    <div id="act"><p id="sL"></p><button class="btn" id="sAdd"></button><a class="btn solid" id="sGo" href="#apply" hidden>Apply now</a></div></div>
+</div></section>
+
+<style>
+#series{background:#160d09;overflow:hidden;display:grid;align-content:center;min-height:100vh;min-height:100svh;padding-block:min(6svh,90px)}#series .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center;max-width:1320px;margin:0 auto}.lead1{margin-top:clamp(12px,2.4svh,26px)}#sutraT #sutraP{margin-top:12px}.intro{display:block;font:italic 400 .36em/1.2 var(--serif);letter-spacing:0;color:#f0c795;margin-bottom:.35em}#series h2{font-size:clamp(44px,min(7.4vw,12.5svh),124px);line-height:.88}#series .i{margin:clamp(18px,2.4vw,32px) 0 12px}#series .in p+p{max-width:46ch;color:#d9cfc7;margin-bottom:30px}
+#fan{position:relative;height:clamp(360px,min(46vw,78svh),660px)}#fan img{position:absolute;left:50%;top:50%;height:86%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;border:6px solid #241a16;outline:1px solid #6b5a4e;box-shadow:0 30px 70px #000a;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+#fan img:nth-child(1){object-position:72% 50%;transform:translate(-50%,-50%) translateX(-54%) rotate(-9deg) scale(.88)}#fan img:nth-child(2){object-position:38% 50%;transform:translate(-50%,-50%) translateX(54%) rotate(9deg) scale(.88)}#fan img:nth-child(3){object-position:80% 50%;transform:translate(-50%,-50%)}
+#series .in:hover #fan img:nth-child(1){transform:translate(-50%,-50%) translateX(-68%) rotate(-12deg) scale(.88)}#series .in:hover #fan img:nth-child(2){transform:translate(-50%,-50%) translateX(68%) rotate(12deg) scale(.88)}
+@media(max-width:860px){#series .in{grid-template-columns:1fr}#fan{order:-1;height:min(100vw,38svh)}#fan img{height:80%}}
+#doors .few{margin-top:26px;max-width:60ch;color:#4b4a45}#doors{margin-top:0}
+</style>
+<section class="band" id="series" data-w="spark"><div class="in"><div><h2><span class="intro">Introducing</span>Your Brand, the Series.</h2><p class="i">A new 60 second episode, every week.</p><p>We turn your brand into a story people follow on Instagram Reels and YouTube Shorts, with the product always present and never presented. Told over three, six or twelve months.</p><a class="btn solid" href="#your-brand-the-series">Watch how it works</a></div>
+<div id="fan" aria-hidden="true"><img src="img/ib-silk.jpg" alt="" loading="lazy"><img src="img/ib-dawn.jpg" alt="" loading="lazy"><img src="img/ib-forest.jpg" alt="" loading="lazy"></div></div></section>
+
+<section class="band paper">
+  <div id="doors"><h2>Choose your door.</h2><p class="i">Each one opens once you are ready to walk through it.</p><p class="few">We take few patrons. The temple has limited seating. <a class="txt" href="#what-the-house-believes">Read the house rules</a></p><div id="dr"></div></div>
+</section>
+</div>
+
+<div class="page" id="p-sutra" hidden>
+<style>
+#sutra{height:330vh;background:#0c0908}#sutra .pin{background:#0c0908}
+#reelW{position:absolute;inset:0;will-change:clip-path}#reelW .bg{transform:scaleX(-1);object-position:46% 45%}#reelW::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0908c0,transparent 58%),linear-gradient(transparent 55%,#0c0908b0);opacity:var(--sh,1)}
+#rim{position:absolute;border:7px solid #1f1a18;outline:1px solid #6b5a4e;border-radius:38px;opacity:0;pointer-events:none}#rim i{position:absolute;left:18px;right:18px;top:16px;height:2px;background:#fff5}#rim i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 0;transform:scaleX(var(--t,0))}#rim span{position:absolute;left:18px;top:26px;font-weight:600;font-size:14px}
+#sutraT{position:absolute;z-index:2;left:var(--g);top:50%;transform:translateY(-50%);width:min(52vw,820px)}#sutraT h2{font-size:clamp(54px,9.6vw,172px);line-height:.86;max-width:5em}#sutraT div{margin-top:clamp(20px,3vw,40px);max-width:46ch}#sutraT div p+p{margin-top:12px}
+@media(max-width:900px){#sutraT{top:auto;bottom:5vh;transform:none;width:auto;right:var(--g)}#sutraT h2{font-size:clamp(46px,13vw,76px)}#sutraT div{margin-top:14px;font-size:15px}#sutraT .i{font-size:20px}#reelW::after{background:linear-gradient(transparent 35%,#0c0908d9)}}
+</style>
+<section id="sutra" data-w="spark"><div class="pin">
+  <div id="reelW"><img class="bg" src="img/ib-dawn.jpg" alt="A woman on a temple roof at dawn, the picture shrinking from cinema size to the size of a phone" loading="lazy"></div>
+  <div id="rim" aria-hidden="true"><i></i><span id="clock">0:60</span></div>
+  <div id="sutraT"><h2><span class="intro">Introducing</span>Your Brand, the Series.</h2><p class="i lead1">A new 60 second episode, every week.</p><div id="sutraP"><p>Your brand, told as a story people choose to follow on their phones. The product is always in it. It is never sold.</p></div></div>
+</div></section>
+
+<style>
+#why>h2{max-width:10.5em}#why .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 5vw;margin-top:clamp(44px,6vw,90px)}#why .three h3{font-size:clamp(28px,2.9vw,46px);line-height:1.04}#why .three p{margin-top:14px;color:#4b4a45;max-width:40ch}
+#hand{margin-top:clamp(80px,11vw,170px);border-top:1px solid #111;padding-top:clamp(28px,4vw,56px)}#hand>h3{font-size:clamp(36px,5vw,78px);max-width:11em}
+#hand dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 5vw;margin:clamp(36px,5vw,70px) 0}#hand dl div{display:flex;flex-direction:column}#hand dt{order:2;margin-top:12px;max-width:30ch}#hand dd{font:400 clamp(58px,8.4vw,138px)/.85 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums}#hand dt a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#5d5c57;text-underline-offset:4px}
+#hand .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 5vw}
+@media(max-width:640px){#why .three,#hand dl,#hand .ai{grid-template-columns:1fr}}
+</style>
+<section class="band paper" id="why"><h2>First they buy the voice. Then they buy what it’s wearing.</h2>
+  <div class="three"><div><h3>The brand comes alive.</h3><p>A brand book describes a voice. A series lets people hear it: in a character who hesitates, chooses and answers back. Week by week, they learn what your brand would say, and what it never would.</p></div>
+  <div><h3>They tune in by choice.</h3><p>An ad interrupts. An unfinished story is awaited. Sixty seconds is little enough to give, and just enough to want the next one.</p></div>
+  <div><h3>The product is present, never presented.</h3><p>It is on the table, in the hand, across a shoulder. Nobody points at it. Nobody names a price. People find it for themselves, and keep what they find.</p></div></div>
+  <div id="hand"><h3>The cinema has moved into their hand.</h3><dl>
+    <div><dt>of the world’s internet users go online with a phone. <a href="https://datareportal.com/global-digital-overview">DataReportal, October 2026</a></dt><dd>96%</dd></div>
+    <div><dt>of the time people give Instagram is now spent on Reels, by one estimate. <a href="https://ppc.land/meta-apps-lose-5-of-downloads-as-reels-takes-half-of-instagram-ad-slots/">Sensor Tower, second quarter of 2026</a></dt><dd>51%</dd></div>
+    <div><dt>views a day, on average, for YouTube Shorts. <a href="https://www.searchenginejournal.com/youtube-reports-200-billion-daily-views-for-shorts-format/549315/">YouTube, June 2025</a></dt><dd>200bn</dd></div></dl>
+    <div class="ai"><p class="i">So that is where a universe should live: on mobile, every week.</p><p>A weekly film used to need a studio, a crew and a season’s budget. With AI, the same faces, the same light and the same world can return every seven days, made for Instagram Reels and YouTube Shorts. The writing, the taste and the final cut stay ours.</p></div></div>
+</section>
+
+<style>
+#ex{background:#160d09}#ex .set{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,7vw,120px);align-items:center;max-width:1180px;margin:0 auto}
+#ph{position:relative;height:min(80vh,720px);aspect-ratio:9/16;border-radius:38px;overflow:hidden;background:#000;box-shadow:0 0 0 7px #241a16,0 0 0 8px #6b5a4e,0 40px 90px #000a}
+#ph>button{position:absolute;inset:0;width:100%;z-index:1}#ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}#ph img.on{opacity:1;animation:drift 9s linear both}@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.13)}}#ph.hunt img.on{animation:none}
+#ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 18%,transparent 62%,#000b)}
+#segs{position:absolute;z-index:3;top:16px;left:18px;right:18px;display:flex;gap:5px}#segs i{flex:1;height:2px;background:#fff5;overflow:hidden}#segs i::after{content:"";display:block;height:100%;background:#fff;transform:translateX(-101%)}#segs i.was::after{transform:none}#segs i.now::after{transform:translateX(calc(-101% + var(--q,0)*1.01%))}
+#sub{position:absolute;z-index:3;left:22px;right:22px;bottom:34px;text-align:center;font:italic 400 clamp(20px,1.8vw,25px)/1.2 var(--serif);text-shadow:0 1px 8px #000}
+#ring{position:absolute;z-index:3;width:34%;aspect-ratio:1;border:2px solid #fff;border-radius:50%;translate:-50% -50%;box-shadow:0 0 0 200vmax #000a;opacity:0;transition:opacity .4s,left .6s,top .6s;pointer-events:none}.hunt #ring.has{opacity:1}
+#exT h2{margin-bottom:16px}#exT>p{color:#cfc4bb;max-width:50ch}#ep{margin-top:clamp(26px,3.6vw,52px);padding-top:22px;border-top:1px solid #fff4;min-height:clamp(250px,21vw,290px)}#ep h3{font-size:clamp(32px,3.8vw,60px);margin:4px 0 14px}#ep p{max-width:42ch}#ep .w{color:#cfc4bb}#ep .pl{margin-top:16px}
+#ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#ctl .btn{padding:0 20px}#ctl [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+@media(max-width:760px){#ex .set{grid-template-columns:1fr}#ph{height:auto;width:min(74vw,330px);margin:0 auto}#ex .set>#exT{display:contents}#exT .hd{order:-1}#ex .set{display:flex;flex-direction:column;align-items:stretch}#ep{min-height:270px;margin-top:0}#ctl{margin-top:0}}
+</style>
+<section class="band" id="ex" data-w="spark"><div class="set">
+  <div id="ph"><button id="tap" aria-label="Next episode"></button><div id="segs" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div><p id="sub"></p></div>
+  <div id="exT"><div class="hd"><h2>The Copper Thread</h2><p>An example: six weeks of a season we would write for an imagined silk house. No logo, no price, no “shop now”. Only a length of copper silk that keeps turning up.</p></div>
+    <div id="ep"></div>
+    <div id="ctl"><button class="btn" id="exP">Previous</button><button class="btn" id="exS">Pause</button><button class="btn" id="exN">Next</button><button class="btn" id="exF" aria-pressed="false">Find the product</button></div></div>
+</div></section>
+
+<style>
+#len>p{margin-top:18px;max-width:52ch}#lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 4vw;margin-top:clamp(44px,6vw,84px);align-items:start}
+.len{display:block;width:100%}.len .st{display:grid;grid-template-columns:repeat(13,1fr);gap:9px 5px;height:112px;align-content:end;padding-bottom:20px;border-bottom:1px solid #111}.len .st i{height:9px;background:#d9b59b;border-radius:9px;transform:skewY(-14deg);transition:background .35s calc(var(--n)*14ms)}.len:hover .st i,.len[aria-pressed=true] .st i{background:#9a4a1c}
+.len b{display:block;font:400 clamp(36px,4.2vw,66px)/1 var(--serif);margin-top:20px}.len strong{display:block;font:400 clamp(21px,1.9vw,28px)/1.25 var(--serif);color:#8a4418;margin-top:6px}.len small{display:block;font-size:16px;color:#4b4a45;margin-top:12px;max-width:36ch}.len u{display:inline-block;margin-top:16px;font-weight:600;text-underline-offset:6px}
+#incl{margin-top:clamp(56px,7vw,100px);border-top:1px solid #111;padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 5vw}
+@media(max-width:700px){#lens,#incl{grid-template-columns:1fr}.len .st{height:auto;padding-top:0}}
+</style>
+<section class="band paper" id="len"><h2>How long is your thread?</h2><p>One stitch is one week. One row is one season.</p><div id="lens"></div>
+  <div id="incl"><p class="i">Every length includes</p><p>The story and the cast, scripts, art direction, AI film, voice and sound, captions, and one finished vertical episode a week, ready for Instagram Reels and YouTube Shorts. The price arrives with your proposal, once we have listened.</p></div>
+  <div class="next"><a class="btn solid" href="#apply">Apply with your story</a></div></section>
+</div>
+
+<div class="page" id="p-results" hidden><div class="slot" id="slotR"></div></div>
+
+<div class="page" id="p-house" hidden>
+<style>
+/* the house opens on one screen: heading over the picture, which stays while the words change */
+#gate{display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh}#gate h2{font-size:min(8.6vw,17svh);line-height:.9;max-width:4.4em}#gate p{margin-top:min(3.4svh,28px);max-width:min(30ch,34vw)}
+@media(min-aspect-ratio:16/9){#laws .bg{left:auto;right:0;width:auto;height:100%;aspect-ratio:16/9;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}}
+@media(max-aspect-ratio:1/1){#gate{justify-content:flex-end;padding-bottom:max(7svh,28px)}#gate h2{font-size:min(14.5vw,10.5svh)}#gate p{max-width:34ch}}
+#laws{position:relative}#laws .hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#laws .bg{object-position:69% 50%;transform-origin:68% 24%;will-change:transform}
+#laws .hold::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0c12e0 14%,#0b0c1266 42%,transparent 60%)}#shade{position:absolute;inset:0;z-index:1;background:#0b0c12;opacity:0}
+#laws .over{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;padding:0 var(--g)}#laws blockquote{min-height:150vh;padding-top:30vh;max-width:min(88vw,9em);font:400 clamp(38px,5.6vw,96px)/1.02 var(--serif)}
+#laws .l{max-width:820px;padding-bottom:18vh}#laws ol{margin-top:clamp(30px,4vw,60px)}#laws li{padding:20px 0;border-top:1px solid #fff3}#laws li b{display:block;font:400 clamp(27px,3vw,44px)/1.1 var(--serif)}#laws li p{color:#d5d4d0;margin-top:4px}
+@media(max-width:900px){#laws blockquote{padding-top:66vh;min-height:170vh}#laws .hold::after{background:linear-gradient(transparent 30%,#0b0c12e0 80%)}}
+@media(max-height:560px) and (orientation:landscape){#laws blockquote{padding-top:18vh;min-height:140vh;font-size:min(5.6vw,13svh)}}
+</style>
+<section id="laws" data-w="star"><div class="hold"><img class="bg" id="sky2" src="img/ib-truth.jpg" alt="A Japanese swordswoman with pink hair walking into battle through flying daggers and petals, beneath the Milky Way" loading="lazy"><div id="shade"></div></div>
+<div class="over"><div id="gate"><h2>What the house believes.</h2><p>Five laws we work by, and six rules we do not bend.</p></div><blockquote>If you think this search for truth is passé, you simply can’t see past the lies.<cite>Imperial Buddha</cite></blockquote>
+<div class="l" id="lawL"><h2>The five laws.</h2>
+  <ol><li><b>Universe over logo.</b><p>A logo is a door. We build the house, the garden and the weather.</p></li>
+  <li><b>Stillness before the strike.</b><p>We think slowly so we can move once, and precisely.</p></li>
+  <li><b>Wit is a weapon.</b><p>Smart is the minimum. Memorable takes nerve.</p></li>
+  <li><b>Nothing ordinary leaves the temple.</b><p>Every detail is deliberate, or it doesn’t ship.</p></li>
+  <li><b>Ancient wisdom, future tools.</b><p>Shaolin patience, AI precision, both at full strength.</p></li></ol></div></div></section>
+
+<style>
+#etiquette{height:230vh}#etiquette .bg{object-position:72% 50%;will-change:transform;transform-origin:78% 35%}#etiquette .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#14161acc)}
+#etiquette h2{position:absolute;z-index:2;left:var(--g);bottom:9vh;right:var(--g);font-size:clamp(50px,9vw,160px);line-height:.9;max-width:8em}
+#rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 4vw}@media(max-width:640px){#rules{grid-template-columns:1fr 1fr!important}}#rules h3{font-size:clamp(28px,2.9vw,44px);line-height:1.05}#rules p{margin-top:8px;color:#55544f;max-width:32ch}
+#doors{margin-top:clamp(90px,13vw,190px);scroll-margin-top:70px}#doors>p{margin-top:18px}
+#dr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);margin-top:clamp(36px,5vw,70px)}
+.door{display:block;width:100%}.door .w{display:block;position:relative;height:clamp(300px,42vw,620px);perspective:1300px;overflow:hidden;background:#111}
+.door .w img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.1,1);transform:scale(1.15)}
+.door .w::before,.door .w::after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:50%;background:radial-gradient(circle at var(--k) 52%,#c9a062 0 9px,#7c5a2c 10px 12px,transparent 13px),repeating-linear-gradient(90deg,#0003 0 1px,transparent 1px 25%),linear-gradient(var(--a),var(--d1),var(--d2));box-shadow:inset 0 0 0 1px #0006,inset 0 0 0 14px #ffffff08,inset 0 0 0 15px #0005;transition:transform 1.2s cubic-bezier(.6,0,.1,1)}
+.door .w::before{left:0;transform-origin:0 50%;--k:88%;--a:90deg}.door .w::after{right:0;transform-origin:100% 50%;--k:12%;--a:270deg}
+.door .w::before{transform:rotateY(-16deg)}.door .w::after{transform:rotateY(16deg)}
+.door:hover .w::before{transform:rotateY(-52deg)}.door:hover .w::after{transform:rotateY(52deg)}.door[aria-pressed=true] .w::before{transform:rotateY(-86deg)}.door[aria-pressed=true] .w::after{transform:rotateY(86deg)}
+.door:hover img,.door[aria-pressed=true] img{transform:none}
+.door b{display:block;font:400 clamp(28px,3vw,46px)/1 var(--serif);margin-top:20px}.door strong{display:block;font:400 clamp(24px,2.3vw,34px)/1.2 var(--serif);margin-top:4px;color:#8a4418}.door small{display:block;font-size:16px;color:#55544f;margin-top:10px;max-width:34ch}.door u{display:inline-block;margin-top:14px;font-weight:600;text-underline-offset:6px}
+@media(max-width:700px){#dr{grid-template-columns:1fr;gap:52px}.door .w{height:78vw}}
+</style>
+<section id="etiquette" data-w="snow"><div class="pin"><img class="bg" id="fox" src="img/ib-snow.jpg" alt="A fox leaping through snow above a woman in copper silk" loading="lazy"><h2>We take few patrons.</h2></div></section>
+
+<section class="band paper">
+  <div id="rules">
+    <div><h3>The temple has limited seating.</h3><p>That’s the point.</p></div>
+    <div><h3>We don’t pitch for free.</h3><p>Masters don’t audition.</p></div>
+    <div><h3>We don’t do rush.</h3><p>A blade folded in a hurry breaks in battle.</p></div>
+    <div><h3>We tell you the truth.</h3><p>Politely. Usually.</p></div>
+    <div><h3>We say no, often.</h3><p>It’s the most luxurious word we know.</p></div>
+    <div><h3>We’re never the cheapest.</h3><p>We don’t try to be. We don’t know where the bottom is.</p></div>
+  </div>
+</section>
+</div>
+
+<style>
+#apply{position:relative;isolation:isolate}#apply>.bg{z-index:-2;object-position:30% 50%}#apply::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#111 0,#1118 30%,#111b)}
+#apply .cols{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);margin-top:clamp(40px,6vw,80px);align-items:start}#apply h2+p{margin-top:20px;max-width:46ch}
+form{display:grid;gap:30px}legend,form>label>span,.f2 label>span{font:400 clamp(23px,2vw,29px)/1.2 var(--serif);display:block;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #fff7;border-radius:99px;font-size:15px;background:#1116;cursor:pointer;transition:.25s}
+.chips button:hover{border-color:#fff}.chips [aria-pressed=true],.chips input:checked+span{background:var(--paper);color:var(--ink);border-color:var(--paper)}.chips input{position:absolute;opacity:0}.chips input:focus-visible+span{outline:2px solid var(--copper);outline-offset:4px}.chips label{position:relative}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px 24px}
+form input:not([type=radio]),textarea{width:100%;min-height:48px;padding:10px 0;font-size:17px;background:none;border:0;border-bottom:1px solid #fff9;border-radius:0}textarea{resize:vertical;min-height:84px}form input:focus,textarea:focus{outline:0;border-bottom:2px solid var(--copper)}
+[aria-invalid=true]{border-color:#ff9d7a!important}#err{color:#ffb79c;min-height:1.6em}
+#notyet{border-left:0;padding:22px 0 0;border-top:1px solid #fff4}
+#letter{position:sticky;top:90px;background:var(--paper);color:var(--ink);padding:clamp(26px,3.4vw,52px);font:400 clamp(19px,1.55vw,23px)/1.42 var(--serif);box-shadow:0 30px 80px #000a;rotate:.8deg}
+#letter p+p{margin-top:.9em}#letter s{text-decoration:none;color:#8c8a82}#letter .seal{width:62px;margin:26px 0 0 auto;transition:.7s cubic-bezier(.2,1.6,.4,1);transform:scale(.6);opacity:.18}#letter.done .seal{transform:none;opacity:1}
+#send{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}#send p{flex-basis:100%}[hidden]{display:none!important}
+@media(max-width:640px){#apply .cols{grid-template-columns:1fr}#letter{position:static}}
+</style>
+<section class="band" id="apply" data-w="spark"><img class="bg" src="img/ib-altar.jpg" alt="" loading="lazy">
+  <h2>Apply. Don’t ask for a quote.</h2>
+  <p>Tell us who you are and what you are building. If it is right, a first conversation follows, in which we listen more than we speak. Then your universe, its path and its price, in one document.</p>
+  <div class="cols"><form id="form" novalidate>
+    <fieldset><legend>What shall we build?</legend><div class="chips" id="fs"></div></fieldset>
+    <fieldset><legend>Which door?</legend><div class="chips" id="fd"></div></fieldset>
+    <fieldset><legend>A story every week?</legend><div class="chips" id="fq"></div></fieldset>
+    <div class="f2"><label><span>Your name</span><input id="nm" name="name" autocomplete="name"></label><label><span>Your email</span><input id="em" name="email" type="email" autocomplete="email"></label></div>
+    <label><span>The brand, and what it does</span><input id="br" name="brand" autocomplete="organization"></label>
+    <label><span>What should people say after you’ve left the room?</span><textarea id="sy" name="say"></textarea></label>
+    <fieldset><legend>Are you ready to invest in it?</legend><div class="chips"><label><input type="radio" name="rd" id="r1" value="y"><span>I am ready</span></label><label><input type="radio" name="rd" id="r2" value="n"><span>Not yet</span></label></div></fieldset>
+    <div id="notyet" hidden><p class="i">Then stay a while. The work is always open, and so is the door when the time comes.</p><a class="txt" href="#work">Return to the archive</a></div>
+    <div id="go"><p id="err" role="alert"></p><button class="btn solid">Seal the letter</button></div>
+    <div id="send" hidden><p class="i">Sealed. Now send it from your own hand.</p><a class="btn solid" id="mail" href="mailto:hello@imperialbuddha.com">Open in your email</a><button type="button" class="btn" id="copy">Copy the letter</button><p>Goes to hello@imperialbuddha.com</p></div>
+  </form>
+  <div id="letter" aria-label="Your application, as it will be sent"></div></div>
+</section>
+
+<style>
+footer{position:relative;min-height:100vh;display:grid;align-content:end;overflow:hidden;padding:0 var(--g) 40px}footer .bg{object-position:38% 40%}footer::after{content:"";position:absolute;inset:0;background:linear-gradient(#111 0,transparent 16%,transparent 45%,#111 88%)}
+footer>div{position:relative;z-index:2}footer h2{font-size:clamp(46px,8.6vw,150px);line-height:.9;max-width:8em}footer .i{margin-top:20px}
+.site{display:flex;flex-wrap:wrap;gap:2px 30px;margin-top:clamp(36px,6vw,80px)}.site a{min-height:44px;display:inline-flex;align-items:center;font:400 22px/1 var(--serif);text-decoration:none}.site a:hover{text-decoration:underline;text-underline-offset:6px}.feet button{text-decoration:underline;text-underline-offset:5px}.feet{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:20px;padding-top:16px;border-top:1px solid #fff4;font-size:15px}.feet>*{min-height:44px;display:flex;align-items:center}.feet a{text-underline-offset:5px}.feet :first-child{margin-right:auto}
+#pill{position:fixed;z-index:35;left:50%;bottom:18px;translate:-50% 0;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:14px;min-height:52px;padding:0 8px 0 22px;border-radius:99px;background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:0 10px 40px #0007;transition:transform .5s cubic-bezier(.2,.7,.1,1),visibility .5s}#pill.off{transform:translateY(90px);visibility:hidden}
+#pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pill b{flex:none;background:var(--ink);color:var(--paper);border-radius:99px;padding:9px 18px;font-weight:500;font-size:15px}
+</style>
+</main>
+<footer data-w="none"><img class="bg" src="img/ib-dawn.jpg" alt="A figure on a temple roof at sunset, facing a Buddha in the hills" loading="lazy"><div>
+  <h2>Build a universe they’ll never forget.</h2><p class="i">One eye open. One eye closed.</p>
+  <nav class="site" aria-label="Pages"><a href="#who">Who we are</a><a href="#work">Our work</a><a href="#build">How we build</a><a href="#universe">The universe</a><a href="#offer">What we offer</a><a href="#the-results">The results</a><a href="#your-brand-the-series">Your Brand, the Series</a><a href="#what-the-house-believes">What the house believes</a><a href="#apply">Apply</a></nav>
+  <div class="feet"><span>Mumbai, London, Dubai, Riyadh and beyond</span><a href="mailto:hello@imperialbuddha.com">hello@imperialbuddha.com</a><a href="tel:+447588008858">+44 7588 008858</a><a href="https://www.instagram.com/imperialbuddha">Instagram</a><button id="snd" aria-pressed="false">Sound off</button><a href="#top">Back to the forest</a></div>
+</div></footer>
+<a id="pill" class="off" href="#apply"><span id="pillT"></span><b>Apply</b></a>
+
+<style>
+#proj{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--c,#111);color:var(--paper);overflow:hidden}#proj[open]{animation:open .8s cubic-bezier(.6,0,.1,1)}@keyframes open{from{clip-path:ellipse(100% 0 at 50% 50%)}to{clip-path:ellipse(120% 120% at 50% 50%)}}
+#reel{height:100%;display:flex;align-items:center;gap:clamp(14px,2.4vw,40px);overflow-x:auto;overflow-y:hidden;padding:64px var(--g) 84px;scroll-padding-inline:var(--g);scrollbar-width:none;overscroll-behavior:contain}
+#reel>*{flex:none;scroll-snap-align:start}#reel.snap{scroll-snap-type:x mandatory}
+#brief{width:min(calc(100vw - 2*var(--g)),620px);max-height:100%;overflow-y:auto;padding-right:2vw}#brief h2{font-size:clamp(52px,7.4vw,116px);line-height:.88}#brief .i{margin:18px 0 24px}#brief dt{font-weight:600;margin-top:16px}#brief dd{color:#fffd;max-width:56ch}
+#brief ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.pic{height:min(74vh,calc(86vw/var(--r)));aspect-ratio:var(--r);background:#0003}.pic img{width:100%;height:100%;object-fit:cover}
+.web{height:74vh;width:min(86vw,52vh);overflow:hidden;background:#fff;border-radius:10px;border:7px solid #111;container-type:size}.web img{width:100%;animation:pan 22s ease-in-out 1s infinite alternate}@keyframes pan{8%{transform:none}92%,to{transform:translateY(calc(-100% + 100cqh))}}.web:hover img{animation-play-state:paused}
+#after{width:min(86vw,560px)}#after h3{font-size:clamp(40px,5vw,76px);margin-bottom:26px}#after .txt{display:flex;margin-top:18px;font-size:17px}
+#pbar{position:absolute;inset:auto 0 0;padding:0 var(--g) 16px;display:flex;align-items:center;gap:20px}#pbar i{flex:1;height:1px;background:#fff5;position:relative}#pbar i::after{content:"";position:absolute;inset:-1px auto -1px 0;width:100%;background:#fff;transform-origin:0 0;transform:scaleX(var(--p,0))}#pbar button,#shut{min-height:44px;min-width:44px;font-weight:500}#shut{position:absolute;z-index:3;top:12px;right:var(--g);text-align:right}
+</style>
+<dialog id="proj" aria-labelledby="pT"><button id="shut">Close</button><div id="reel" tabindex="0"></div><div id="pbar"><button id="pv">Back</button><i></i><button id="nx">Forward</button></div></dialog>
+
+<script>
+{
+const R={"serpent":[[1400,788],[1400,788],[960,1200],[1024,576],[768,768],[640,1280],[960,1200],[1400,788],[1400,788],[1400,788],[1400,788],[960,1200],[1400,875]],"melsh":[[1400,782],[922,506],[869,506],[1056,1336],[1052,1336],[1056,1336]],"beethel":[[920,970],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788]],"qyu":[[920,1080],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788]],"earth":[[933,1400],[1400,788],[1400,788],[1400,933],[1400,933],[1400,788],[1400,788],[1400,788]],"talia":[[793,1030],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788],[1400,788]],"naddict":[[1248,832],[1184,864],[1400,1400],[864,1184],[1248,832],[1400,1050],[1400,1400],[1144,1294],[1400,933]],"better":[[1248,832],[1280,800],[1248,832],[1248,832],[1248,832]],"tresuvie":[[1000,1166],[1000,910],[895,1400],[1000,1263],[1000,790],[1000,1327],[933,1400]],"eternum":[[1400,1392],[1400,1400],[1400,1400],[1080,1080],[1400,1050],[1400,1400],[1080,1080]],"inara":[[1400,788],[1120,1400],[1300,633]],"biscotti":[[622,728],[1080,1080],[790,908],[673,671],[799,835],[1241,1241],[671,670]],"luume":[[774,583],[767,572],[769,573],[1299,886],[768,585],[969,641]],"spread":[[803,805],[1026,1026],[944,944],[803,804]],"naddict-web":[820,1228],"tresuvie-web":[820,2941],"eternum-web":[820,2655],"inara-web":[820,2360],"biscotti-web":[820,2174],"luume-web":[820,3000],"spread-web":[820,2077]};
+const D={b:'Brand design',p:'Packaging design',m:'Marketing and communications',w:'Websites'};
+const DL={all:'Black and white until you look. Close one eye to read the thought behind each piece.',b:'The name, the mark, the voice and the world around them.',p:'What a hand feels before the mind decides.',m:'The rooms, rituals and rumours that make people talk.',w:'Sites built to be found, and chosen, by people and by AI.'};
+// k key, n name, s sector, d disciplines, c colour field, t thought, a wanted, z delivered, o image order
+const P=[
+{k:'serpent',n:'Serpent’s Cask',s:'Scotch whisky',d:'bpm',c:'#430c17',t:'We couldn’t sell the whisky. So we sold the invitation.',a:'A founder-built Scotch for India’s young elite, launched where whisky can’t be advertised.',z:'Not an ad: a universe. Shesh, Vish and Maaya, three characters who never quite meet. The Den, an obsidian pavilion at the airport gate. A masquerade 48 floors above Mumbai. Ten objects that carry the serpent home. And Shesh’s Lost Luggage, a mystery riding the baggage carousels.',o:[1,2,8,6,7,13,4,11,12,5,9,3]},
+{k:'melsh',n:'Melsh',s:'Wellness',d:'bmw',c:'#0d4a45',t:'Everyone has a secret. Hers melts.',a:'A daily oral strip for high achievers, launching in the UK, the UAE and Saudi Arabia, that could never look like just another supplement.',z:'The Smart One: six friends at a long dinner, and one of them quietly knows better. A black-and-white world where only the strip carries colour. Ten personas, six rising ambassadors, a website built like a magazine and answers written for AI search.',o:[1,2,3,4,5,6]},
+{k:'beethel',n:'Beethel',s:'Performance food',d:'bp',c:'#5d2832',t:'One shelf was healthy. One was tasty. We built the third.',a:'One founder went looking for food that was good for him and good to eat, and couldn’t find both.',z:'A sketched animal, machined into a mark. Silver on top, flavour below, across pouches, jars, pots and bars. A voice that says it like it lifted it: “Worked for me. Built for you.”',o:[1,2,3,4,5,6,7,8,9,10]},
+{k:'qyu',n:'Qyu',s:'Private clinic, Abu Dhabi',d:'bpm',c:'#4b3a26',t:'Three letters. One sound. A secret in plain sight.',a:'Precise science that feels like the most gracious invitation you have ever received.',z:'A name that is cue, you and queue at once, and spells a chain of three amino acids. Vials, boxes, bags and stationery with one quiet line each. A launch campaign built on two courteous words: “After Qyu.”',o:[1,2,3,4,5,6,7,8,9,10]},
+{k:'earth',n:'EARTH',s:'Longevity, Abu Dhabi',d:'bpm',c:'#2f3a29',t:'Open the box and find a landscape.',a:'A house with the calm of a museum and the precision of a lab.',z:'A sun on the horizon, inside an orbit. A box that opens like a cut through the land, four vials in the colours of stone and moss, a certificate and a field journal. And a story: a biologist and an astronomer who find the same answer.',o:[1,2,3,4,5,6,7,8]},
+{k:'talia',n:'Talia Shin',s:'Artist',d:'b',c:'#5a1a32',t:'Beauty, held by strings.',a:'An artist who stages the uncanny: mannequins, marionettes and masked figures, standing in for the rest of us.',z:'Five codes that run through every work: the mask, the strings, the wing, the stage, the defacement. A palette of porcelain, ink and a wound of rose. A voice that sounds like a gallery label with a grudge.',o:[1,2,3,4,5,6,7,8]},
+{k:'naddict',n:'Naddict',s:'NAD+ wellness',d:'bpmw',c:'#175a52',t:'A lifestyle statement, not just a product.',a:'A category redefined with sleek design and confident storytelling.',z:'A minimalist identity and a bold packaging system that balances edge with sophistication. Then the kit, the counter, the social feed and the website, all in one unmistakable green.',o:[1,2,3,4,5,8,6,7,9]},
+{k:'better',n:'Addicted To Better',s:'Lifestyle and wellness',d:'bp',c:'#5a1f4c',t:'Built on the idea of never being finished.',a:'A lifestyle brand built on constant improvement.',z:'A bold visual identity and digital presence that captures the energy of self-betterment: clean design, empowering messages and storytelling that gets you moving.',o:[1,2,3,4,5]},
+{k:'tresuvie',n:'Tresuvie',s:'Saffron',d:'bpw',c:'#581510',t:'Treasure, crossed with life.',a:'It arrived as Crimsora: strong on vision, quality and ambition, with a name that couldn’t carry them.',z:'We renamed it Tresuvie, from “treasure” and “vie”. Then an identity, jars, tins and a website to match its beauty, meaning and enduring luxury.',o:[1,2,3,4,5,6,7]},
+{k:'eternum',n:'Eternum',s:'Cellular science, London',d:'bw',c:'#46492d',t:'Advanced science, with timeless elegance.',a:'A brand to redefine how longevity looks and feels.',z:'A visual identity of renewal, sophistication and the art of living well, carried from the front door to the tablet in your hand.',o:[1,2,3,4,5,6,7]},
+{k:'inara',n:'Inara Yachts',s:'Yachting',d:'bw',c:'#064a50',t:'Effortless elegance. Absolute discretion.',a:'Extraordinary vessels, bespoke charters and meticulous refits, for people who prefer not to discuss it.',z:'An identity and a digital presence that mirror Inara’s world: polished, serene and deeply sophisticated.',o:[1,3,2]},
+{k:'biscotti',n:'Biscottilicious',s:'Fine food',d:'bpw',c:'#5e2f1c',t:'Luxury through simplicity, one drawer at a time.',a:'Created from scratch for the ultra-high-end food market: indulgent yet effortless, refined yet approachable.',z:'Everything, from product creation to identity, packaging, website and ongoing content direction. Boxes that open like jewellery, and a warm voice to go with them.',o:[1,2,3,4,5,6]},
+{k:'luume',n:'Luume Fires',s:'Luxury fire tables',d:'bw',c:'#1d2027',t:'The fire was ready. The name had to catch up.',a:'The founder of Phoenix Samuel had an exceptional product and a brand at the stage of needing a new face.',z:'A new name, Luume, with an identity, materials and a website as dark, polished and slow-burning as the tables themselves.',o:[1,2,3,4,5,6]},
+{k:'spread',n:'Spread Love Not Germs',s:'Personal care',d:'bpw',c:'#74304a',t:'Protection, with positivity.',a:'Something that stood out at the height of the pandemic, and brought optimism to a time defined by fear.',z:'A playful name, a vibrant palette and minimalist packaging that reframed hygiene as an act of care. We led the full journey: brand, packaging, logo, website and messaging.',o:[1,2,3,4]}];
+const S=[
+{k:'brand',n:'Brand design',l:'Myth, naming, positioning, tone of voice, identity system, The Scroll',w:'serpent-1 beethel-3 talia-2 naddict-6 eternum-5',d:'b'},
+{k:'logo',n:'Logo',l:'The signature on the world: mark, wordmark, monogram, rules of use',w:'beethel-4 eternum-2 biscotti-6 spread-4 serpent-7'},
+{k:'art',n:'Art direction',l:'One hero image the whole brand hangs on, then everything that follows it',w:'earth-8 melsh-2 serpent-8 better-1 tresuvie-5'},
+{k:'pack',n:'Packaging design',l:'Structure, surface, finish, unboxing, the card inside the lid',w:'biscotti-1 beethel-6 tresuvie-2 earth-1 spread-2',d:'p'},
+{k:'prod',n:'Product design',l:'Things people carry home: glass, cufflinks, luggage, objects worth keeping',w:'serpent-4 serpent-12 serpent-5 naddict-5 serpent-11'},
+{k:'web',n:'Websites',l:'Bespoke sites and interfaces, built to be found by people and by AI',w:'naddict-web tresuvie-web eternum-web biscotti-web spread-web',d:'w'},
+{k:'mkt',n:'Marketing and communications',l:'Campaigns, characters, rituals, social, journal and AI search',w:'melsh-1 serpent-2 qyu-10 naddict-7 naddict-3',d:'m'},
+{k:'film',n:'AI video and motion',l:'Intelligent motion and next-generation storytelling',w:'ib-forest ib-silk ib-hero ib-snow ib-dawn'}];
+const O=[{k:'seed',n:'The Seed',v:'£5,000',l:'A universe, distilled: the myth, the code, the tongue, the look and The Scroll that holds them.',i:'ib-silk',a:'#2d5146',b:'#132a24'},
+{k:'house',n:'The House',v:'£15,000',l:'The whole universe, plus a bespoke website built to be found and chosen by people and by AI.',i:'ib-altar',a:'#7e2a1b',b:'#3b100b'},
+{k:'imperial',n:'The Imperial',v:'£20,000',l:'Everything, led personally by the founder. Deeper strategy, priority, and three months of Counsel.',i:'ib-dawn',a:'#33323a',b:'#131217'}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),by=k=>P.find(p=>p.k===k);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t*t*(3-2*t);
+let svc=new Set,door='',ser='',tab='all',shut=false,sealed=false;
+
+/* sound: a drum when you choose, a bowl when you seal */
+let ac=null;
+function hit(f,len,g,drop){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(f,t);if(drop)o.frequency.exponentialRampToValueAtTime(drop,t+.16);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len)}
+const drum=()=>{hit(150,.7,.5,52);hit(95,.35,.25,45)},bowl=()=>[212,574,1090].forEach((f,i)=>hit(f,5-i,.16/(i+1)));
+$('snd').onclick=async e=>{if(ac){try{await ac.close()}catch{}ac=null}else{try{ac=new AudioContext;await ac.resume();bowl()}catch{ac=null}}e.target.textContent=ac?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',!!ac)};
+
+/* menu */
+$('menuBtn').onclick=()=>$('menu').showModal();$('menu').onclick=e=>{if(e.target.closest('a,.x'))$('menu').close()};
+
+/* statement: words arrive as you scroll */
+const W=$('words');W.innerHTML=W.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');if(!calm)W.classList.add('dim');
+
+/* the flight */
+const pos=[[-24,-6],[25,5],[-8,10],[27,-9],[-27,7],[6,-8]],GAP=1250;
+$('tunnel').innerHTML=P.map((p,i)=>`<button data-p="${p.k}" aria-label="Open ${esc(p.n)}"><img src="img/${p.k}-${p.o[0]}.jpg" width="${R[p.k][p.o[0]-1][0]}" height="${R[p.k][p.o[0]-1][1]}" alt="" loading="lazy"></button>`).join('');
+const planes=[...$('tunnel').children];let near=-1;
+function fly(p){
+  const cam=p*(P.length*GAP+3300)-4300,nar=innerWidth<700?.45:1;let best=-1,bd=1e9;
+  planes.forEach((b,i)=>{const z=cam-i*GAP,[x,y]=pos[i%6];
+    const o=z>640||z<-5200?0:Math.min(seg(z,-5200,-2600),1-seg(z,330,640))*seg(p,.075,.12);
+    b.style.visibility=o>.01?'visible':'hidden';if(o>.01){b.style.opacity=o;b.style.transform=`translate(-50%,-50%) translate3d(${x*nar}vw,${y}vh,${z}px)`}
+    b.style.zIndex=99-i;b.style.pointerEvents=z>-1300?'auto':'none';
+    const d=Math.abs(z+250);if(d<bd){bd=d;best=i}});
+  $('flightT').style.opacity=1-seg(p,.03,.075);$('flightT').style.transform=`scale(${1+p*5})`;
+  $('cap').style.opacity=seg(p,.14,.17);$('cap').style.visibility=p>.14?'visible':'hidden';
+  if(best!==near){near=best;const q=P[best];$('capN').textContent=q.n;$('capL').textContent=[...q.d].map((d,i)=>i?D[d].toLowerCase():D[d]).join(', ');$('sky').style.setProperty('--c',q.c)}
+}
+
+/* a lamp in the dark: follows the pointer, widens with the scroll */
+let lx=innerWidth>900?70:62,ly2=innerWidth>900?40:30,ax=lx,ay=ly2;$('build').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ax=e.clientX/innerWidth*100;ay=e.clientY/innerHeight*100}});
+/* the infinity stroke. U: name, plain meaning, what we do. In the order we build them. */
+const U=[
+['The Code','What you stand for','Five words that say who you are. We test every choice against them. Four out of five is a redo.'],
+['The Myth','Your story','Where you come from, what you believe and why it matters, told so people want the next chapter.'],
+['The Face','Your look','The colours, the type and one hero image. People know it is you before they read your name.'],
+['The Tongue','Your voice','How you sound, everywhere. We write lines people repeat, like “Darling, he just left.”'],
+['The Cast','Your people','The characters, ambassadors and experts who speak for you, so the brand feels human.'],
+['The Objects','Your packaging','What people hold and carry home: the box, the glass, a card worth keeping.'],
+['The Rituals','Your events','Dinners, masquerades and ideas that get people talking, without a single ad.'],
+['The Signal','Your reach','Your website, social media and AI search tell one story, so people find you. Then the line begins again.']];
+const TAU=Math.PI*2,UD=.1,UE=.36,UG=.42,nz=(()=>{const h=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};return x=>{const i=Math.floor(x),f=x-i;return(h(i)+(h(i+1)-h(i))*f*f*(3-2*f))*2-1}})();
+let uSm=null,uCur=-2,uKey='';
+const DO=[-.8,-.62,-.47,-.3,-.12,.06,.22,.4,.58,.77],DW=[1,1.7,.8,2.2,1.1,2.6,.9,1.9,1.2,.8],HO=[-1.09,1.07,1.17];
+$('uIn').innerHTML=U.map((_,i)=>`<g data-u="${i}"><path class="sg"/>${DW.map(w=>`<path class="dry" stroke-width="${w}"/>`).join('')}${HO.map((_,k)=>`<path class="hr" stroke-width="${[1.3,1.5,.8][k]}"/>`).join('')}</g>`).join('');
+/* label places on the wide drawing, in its own units: x, y, then which corner is pinned there */
+const UL=[[480,116,-50,-100],[140,160,-100,-50],[140,440,-100,-50],[512,486,-50,0],[700,112,-50,-100],[1060,160,0,-50],[1060,440,0,-50],[720,484,-50,0]];
+$('uLb').innerHTML=U.map((u,i)=>{const[x,y,a,b]=UL[i];return`<li style="--i:${i};left:${x/12}%;top:${(y-50)/5}%;transform:translate(${a}%,${b}%);text-align:${a===-50?'center':a?'right':'left'}"><button data-u="${i}"><b><span>The </span>${u[0].slice(4)}</b>${u[1]}</button></li>`}).join('');
+$('uDl').innerHTML=U.map(u=>`<dt>${u[0]}: ${u[1].toLowerCase()}</dt><dd>${u[2]}</dd>`).join('');
+const uGs=[...$('uIn').children],uBs=[...$('uLb').querySelectorAll('button')];
+/* a point on the figure: position, direction across the stroke, and how hard the brush presses */
+function uAt(t){const h=uSm?212:185,x=600-430*Math.sin(t),y=300-h*Math.sin(2*t),dx=-430*Math.cos(t),dy=-2*h*Math.cos(2*t),l=Math.hypot(dx,dy),q=t/TAU,pr=(uSm?42:35)*(.2+.8*Math.pow(Math.abs(Math.cos(Math.atan2(dy,dx)-2.45)),1.25))*(.6+.4*seg(q,0,.04))*(.55+.45*(1-seg(q,.9,1)));return[x,y,-dy/l,dx/l,pr]}
+function uInk(a,b,tip){const n=Math.max(3,Math.ceil((b-a)*120)),L=[],Rr=[];for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,[x,y,nx,ny,w]=uAt(t),e=tip?Math.sqrt(cl((b-t)/.09)):1,l=w*e*(1+.05*nz(t*7))+e*(.9*nz(t*46)+.6*nz(t*130)),r=w*e*(1+.06*nz(t*6+50))+e*(1.1*nz(t*41+9)+.7*nz(t*118+4));L.push((x+nx*l).toFixed(1)+' '+(y+ny*l).toFixed(1));Rr.push((x-nx*r).toFixed(1)+' '+(y-ny*r).toFixed(1))}return'M'+L.join('L')+'L'+Rr.reverse().join('L')+'Z'}
+/* dry bristle marks: paper showing through, more of it as the ink runs out */
+function uDry(a,b,k,tip){const hair=k>=10,o=hair?HO[k-10]:DO[k];let d='',on=false;const n=Math.ceil((b-a)*70);for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,q=(t/TAU*2)%1,w0=t/TAU,show=hair?nz(t*3.1+k*23)>.12:nz(t*2.1+k*17)>.5-.8*Math.pow(q,2.2)-.35*w0;if(show&&(!tip||b-t>.05)){const[x,y,nx,ny,w]=uAt(t),v=w*(o+.03*nz(t*5+k))+(hair?Math.sign(o)*1.5:0);d+=(on?'L':'M')+(x+nx*v).toFixed(1)+' '+(y+ny*v).toFixed(1);on=true}else on=false}return d}
+function uDraw(q,g){const key=q.toFixed(4)+g.toFixed(4)+uSm;if(key===uKey)return;uKey=key;const T=q*TAU,S=TAU/8;uGs.forEach((e,i)=>{const a=i*S+g*(i%4?1:1.9),e1=(i+1)*S-g*(i%4===3?1.9:1)+(g?0:.012),b=Math.min(e1,T),c=e.children;if(b-a<.02){for(const x of c)x.setAttribute('d','');return}c[0].setAttribute('d',uInk(a,b,T<e1&&T<TAU));for(let k=0;k<13;k++)c[k+1].setAttribute('d',uDry(a,b,k,T<e1&&T<TAU))})}
+function uPick(i){if(i===uCur)return;const first=uCur<0;uCur=i;uGs.forEach((g,j)=>g.classList.toggle('on',j===i));uBs.forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));if(i<0)return;
+  $('uNo').textContent=`${i+1} of 8`;$('uNa').textContent=U[i][0];$('uPl').textContent=U[i][1];$('uDe').textContent=U[i][2];if(!calm&&!first)for(const e of $('uTx').querySelectorAll('i,b,small,p'))e.animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out'})}
+function infinity(p){
+  const W=innerWidth,sm=W<=820;if(sm!==uSm){uSm=sm;$('uSv').setAttribute('viewBox',sm?'120 50 960 500':'0 50 1200 500')}
+  /* the photograph closes like an eye on the point where the line begins */
+  const pin=$('uPh').parentNode.getBoundingClientRect(),sv=$('uSv').getBoundingClientRect(),H=pin.height,cx=sv.left+sv.width/2-pin.left,cy=sv.top+sv.height/2-pin.top,k=ez(seg(p,.015,UD)),ph=$('uPh'),im=$('brush'),w=Math.max(W,H/1.3)*1.03,h=w*1.305,x0=-(w-W)*.6,y0=cl(H*.66-.76*h,H-h,0),m=k*k;
+  ph.style.visibility=k<1?'visible':'hidden';if(k<1){im.style.width=w+'px';im.style.transform=`translate(${x0+(cx-.63*w-x0)*m}px,${y0+(cy-.76*h-y0)*m}px)`;ph.style.clipPath=k?`circle(${Math.hypot(W,H)*Math.pow(1-k,1.4)*.8}px at ${W/2+(cx-W/2)*k}px ${cy}px)`:'none'}
+  $('uHd').classList.toggle('w',k<.5);$('uHd').style.opacity=k<.5?1-seg(k,.03,.2):seg(k,.8,1);$('uHd').lastElementChild.style.opacity=k<.5?1:seg(p,UE-.02,UG);$('uSv').style.opacity=k>.3?1:0;
+  const q=ez(seg(p,UD-.01,UE)),g=ez(seg(p,UE,UG))*.034;uDraw(q,g);
+  const[tx,ty]=uAt(q*TAU),b=$('uBr'),f=seg(p,UE-.005,UE+.03);b.style.opacity=k<.6?0:1-f;b.setAttribute('transform',`translate(${tx} ${ty-f*70}) rotate(${10*Math.sin(q*TAU)}) scale(${sm?1.1:.7})`);
+  const go=p>=UG-.005;$('uSt').classList.toggle('go',go);uPick(go?Math.min(7,Math.floor(seg(p,UG,1)*8)):-1)}
+$('uSt').onclick=e=>{const b=e.target.closest('[data-u]');if(!b||!$('uSt').classList.contains('go'))return;const s=$('universe');scrollTo({top:s.getBoundingClientRect().top+scrollY+(UG+(+b.dataset.u+.5)/8*(1-UG))*(s.offsetHeight-innerHeight),behavior:'instant'})};
+/* scroll scenes, eased like a dolly */
+const scenes=[
+ ['top',p=>{const s=1+2.6*Math.pow(seg(p,0,.8),1.5),H=innerHeight,y0=Math.max(H,innerWidth*.5625)*.18,ty=Math.min((s-1)*y0,(H*.42-y0)*ez(seg(p,.05,.7)));
+   $('heroImg').style.transform=`translateY(${Math.max(0,ty)}px) scale(${s})`;const t=seg(p,.04,.3);$('title').style.opacity=1-t;$('title').style.transform=`translateY(${-t*60}px)`;
+   const c=ez(seg(p,.5,.8));$('lid').style.clipPath=p<.01?'none':`ellipse(${140-60*c}% ${130*Math.pow(1-c,1.6)}% at 50% 42%)`;if(p>.01)$('lid').style.animation='none';
+   $('koan').style.opacity=seg(p,.76,.88);}],
+ ['flight',fly],
+ ['strike',p=>{$('sun').style.opacity=1-seg(p,.36,.44);$('cut').firstElementChild.style.strokeDashoffset=1-seg(p,.4,.5);$('cut').style.opacity=1-seg(p,.55,.62);
+   const m=ez(seg(p,.52,.95));$('hA').style.transform=`translate(${-68*m}%,${-6*m}%) rotate(${-3*m}deg)`;$('hB').style.transform=`translate(${70*m}%,${8*m}%) rotate(${3*m}deg)`;
+   document.querySelector('.under h2').style.transform=`scale(${1.35-.35*m})`}],
+ ['ritual',p=>{const c=$('climb');c.style.transform=`translateX(${-p*Math.max(0,c.scrollWidth-innerWidth)}px)`;$('peak').style.transform=`translateX(${-p*41}%)`;}],
+ ['build',p=>{const g=seg(p,.12,.85);$('lit').style.clipPath=`circle(${9+Math.pow(g,2.2)*125}vmax at ${lx}% ${ly2}%)`}],
+ ['two',p=>{$('mistI').style.transform=`translateY(${-15*p}%)`}],
+ ['universe',infinity],
+ ['sutra',p=>{const Wd=innerWidth,H=innerHeight,m=Wd<=900,h=m?H*.44:H*.76,w=h*9/16,cx0=m?Wd/2:Wd*.76,cy=m?H*.31:H*.5,k=ez(seg(p,.12,.62)),t=(cy-h/2)*k,b=(H-cy-h/2)*k,l=(cx0-w/2)*k,q=(Wd-cx0-w/2)*k;
+   $('reelW').style.clipPath=`inset(${t}px ${q}px ${b}px ${l}px round ${32*k}px)`;$('reelW').style.setProperty('--sh',1-k);
+   const im=$('reelW').firstElementChild;im.style.transform=`translate(${m?0:.045*Wd*k}px,${m?-.13*H*k:0}px) scaleX(-1)`;if(m){const iw=Math.max(Wd,H*1.778),x=Wd*.72+(cx0-Wd*.72)*k;im.style.objectPosition=`${iw-Wd>40?100*cl((Wd-x-.3*iw)/(Wd-iw)):46}% 45%`}else im.style.objectPosition='';
+   Object.assign($('rim').style,{left:cx0-w/2-7+'px',top:cy-h/2-7+'px',width:w+14+'px',height:h+14+'px',opacity:seg(p,.58,.66)});
+   const c=seg(p,.62,1);$('rim').style.setProperty('--t',c);$('clock').textContent='0:'+String(Math.round(60-60*c)).padStart(2,'0');$('sutraP').style.opacity=m?seg(p,.4,.6):seg(p,.3,.5)}],
+ ['laws',p=>{$('sky2').style.transform=`scale(${1+.22*seg(p,0,.7)})`;$('shade').style.opacity=.62*seg(innerHeight-$('lawL').getBoundingClientRect().top,-innerHeight*.1,innerHeight*.5)}],
+ ['etiquette',p=>{$('fox').style.transform=`scale(${1.7-.7*ez(p)})`}]
+].map(([id,f])=>({e:$(id),f,v:-1}));
+const wo=[...W.children];let lastY=0;const papers=[...document.querySelectorAll('.paper')];
+function frame(){
+  const H=innerHeight;
+  if(!calm&&Math.abs(ax-lx)+Math.abs(ay-ly2)>.1){lx+=(ax-lx)*.09;ly2+=(ay-ly2)*.09;const d=scenes.find(s=>s.e.id==='build');if(d.v>=0)d.f(d.v)}
+  for(const s of scenes){const r=s.e.getBoundingClientRect();if(!r.height){s.v=-1;s.q=0;continue}if(s.v>=0&&(r.top>H*1.5||r.bottom<-H*.5))continue;
+    const t=cl(-r.top/Math.max(1,r.height-H));if(s.v<0||calm)s.v=t;else if(Math.abs(t-s.v)<.0002){if(s.q)continue;s.v=t;s.q=1;s.f(t);continue}else{s.q=0;s.v+=(t-s.v)*.14}
+    s.f(s.v)}
+  const r=W.getBoundingClientRect();if(!calm&&r.height&&r.top<H&&r.bottom>0){const n=seg(H-r.top,H*.18,H*.72)*wo.length;wo.forEach((w,i)=>w.classList.toggle('on',i<n))}
+  document.body.classList.toggle('onpaper',papers.some(p=>{const r=p.getBoundingClientRect();return r.top<36&&r.bottom>36}));const y=scrollY;if(Math.abs(y-lastY)>6){document.body.classList.toggle('up',y>lastY&&y>120);lastY=y}weather();beat(performance.now());requestAnimationFrame(frame)
+}
+
+/* weather */
+const cv=$('air'),cx=cv.getContext('2d'),zones=[...document.querySelectorAll('[data-w]')];let cw,ch,mood='leaf',dirty=false,ly=scrollY,amt=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);cw=innerWidth;ch=innerHeight;cv.width=cw*d;cv.height=ch*d;cx.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+const bits=Array.from({length:innerWidth<700?26:44},()=>({x:Math.random()*cw,y:Math.random()*ch,z:.3+Math.random()*Math.random()*1.5,a:Math.random()*6.3,s:Math.random()-.5}));
+function weather(){
+  if(calm||document.hidden||$('proj').open)return;let w='none';for(const z of zones){const r=z.getBoundingClientRect();if(r.top<ch/2&&r.bottom>ch/2)w=z.dataset.w}
+  if(w!==mood){amt-=.04;if(amt<=0){amt=0;mood=w}}else amt=Math.min(1,amt+.02);
+  const dy=scrollY-ly;ly=scrollY;if(mood==='none'||!amt){if(dirty)cx.clearRect(0,0,cw,ch);dirty=false;return}
+  dirty=true;cx.clearRect(0,0,cw,ch);
+  for(const b of bits){b.a+=.012+Math.abs(b.s)*.02;const f=mood;
+    if(f==='star'){cx.globalAlpha=amt*(.35+.35*Math.sin(b.a*2))*b.z/1.6;cx.fillStyle='#ffe3bd';b.y-=.05*b.z+dy*.1*b.z}
+    else if(f==='spark'){b.y-=.35*b.z+dy*.12*b.z;b.x+=Math.sin(b.a)*.4;cx.globalAlpha=amt*.6*(.5+.5*Math.sin(b.a*3));cx.fillStyle='#ffb26b'}
+    else{b.y+=(f==='snow'?.9:.7)*b.z-dy*.18*b.z;b.x+=Math.sin(b.a)*.6+(f==='leaf'?-.5*b.z:.25);cx.globalAlpha=amt*(f==='snow'?.75:.85)*cl(b.z);cx.fillStyle=f==='snow'?'#fff':b.s>.32?'#a8622f':'#33513a'}
+    if(b.y>ch+30)b.y=-25;if(b.y<-30)b.y=ch+25;if(b.x<-30)b.x=cw+25;if(b.x>cw+30)b.x=-25;
+    if(f==='leaf'){const l=15*b.z;cx.save();cx.translate(b.x,b.y);cx.rotate(b.a+b.s*4);cx.scale(1,.35+.65*Math.abs(Math.cos(b.a*1.7)));cx.beginPath();cx.moveTo(-l,0);cx.quadraticCurveTo(0,-l*.34,l,0);cx.quadraticCurveTo(0,l*.26,-l,0);cx.fill();cx.restore()}
+    else{cx.beginPath();cx.arc(b.x,b.y,(f==='snow'?2.1:1.1)*b.z,0,7);cx.fill()}}
+}
+
+/* archive */
+$('tabs').innerHTML=[['all','Everything'],...Object.entries(D)].map(([k,n])=>`<button data-t="${k}">${n}<sup>${k==='all'?P.length:P.filter(p=>p.d.includes(k)).length}</sup></button>`).join('');
+$('grid').innerHTML=P.map(p=>`<button class="tile" data-p="${p.k}" style="view-transition-name:t-${p.k}"><span class="f"><img src="img/${p.k}-${p.o[0]}.jpg" alt="${esc(p.n)}, ${esc(p.s)}" loading="lazy"><span class="th">${p.t}</span></span><span class="n"><b>${p.n}</b><i>${p.s}</i><span>${[...p.d].map(d=>({b:'Brand',p:'Packaging',m:'Marketing',w:'Website'})[d]).join(', ')}</span></span></button>`).join('');
+const row=$('grid'),tiles=[...row.children];let laid=tab;
+function ends(){const m=row.scrollWidth-row.clientWidth,[a,b]=$('step').children;$('step').hidden=m<4;a.disabled=row.scrollLeft<4;b.disabled=row.scrollLeft>m-4}
+$('step').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=tiles.find(t=>!t.hidden),w=t.offsetWidth+parseFloat(getComputedStyle(row).columnGap),n=Math.max(1,Math.floor((row.clientWidth-2*parseFloat(getComputedStyle(row).paddingLeft))/w));row.scrollBy({left:b.dataset.d*n*w,behavior:calm?'auto':'smooth'})};
+row.addEventListener('scroll',ends,{passive:true});new ResizeObserver(ends).observe(row);
+function lay(){
+  const on=tiles.filter(t=>tab==='all'||by(t.dataset.p).d.includes(tab));tiles.forEach(t=>t.hidden=!on.includes(t));
+  if(laid!==tab){laid=tab;row.scrollTo({left:0,behavior:'instant'})}ends();
+  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));$('leadT').textContent=DL[tab];
+  const s=S.find(s=>s.d===tab);$('leadB').hidden=!s;if(s){$('leadB').textContent=svc.has(s.k)?'In your application':'Add '+s.n.toLowerCase()+' to your application';$('leadB').dataset.s=s.k}
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;if(document.startViewTransition&&!calm)document.startViewTransition(lay);else lay();const y=$('work').getBoundingClientRect().top+scrollY;if(scrollY>y+60)scrollTo({top:y+20,behavior:calm?'auto':'smooth'})};
+$('eye').onclick=()=>{shut=!shut;$('work').classList.toggle('shut',shut);$('eye').setAttribute('aria-pressed',shut);$('eyeT').textContent=shut?'One eye closed: the why':'One eye open: the look';drum()};
+if(matchMedia('(hover:none)').matches){const lit=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'0px -35%'});tiles.forEach(t=>lit.observe(t))}
+
+/* services */
+$('svc').innerHTML=S.map(s=>`<li><button data-v="${s.k}">${s.n}<span></span></button></li>`).join('');
+let shown='',pi=0;
+const pieces=s=>s.w.split(' ').map(i=>({i,p:by(i.split('-')[0]),tall:i.endsWith('-web')}));
+function piece(n){pi=n;const s=S.find(s=>s.k===shown),a=pieces(s)[n],st=$('stage'),im=new Image;im.alt='';im.loading='lazy';im.src=`img/${a.i}.jpg`;im.className=a.tall?'in tall':'in';if(!a.p)im.style.objectPosition={forest:80,silk:70,hero:48,snow:76,dawn:32}[a.i.slice(3)]+'% 50%';st.insertBefore(im,$('cap2'));while(st.querySelectorAll('img').length>2)st.querySelector('img').remove();
+  $('sN').textContent=a.p?a.p.n:'The Copper Thread';$('sS').textContent=a.p?a.p.s:'Our example weekly series';$('sB').textContent=a.p?'See the project':'Watch the series';
+  if(a.p)st.dataset.p=a.p.k;else delete st.dataset.p;[...$('thumbs').children].forEach((b,j)=>j===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+function show(k,n=0){if(k===shown)return;shown=k;const s=S.find(s=>s.k===k),A=pieces(s);
+  document.querySelectorAll('[data-v]').forEach(b=>{if(b.dataset.v===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  $('thumbs').innerHTML=A.map((a,j)=>`<button data-t2="${j}" aria-label="${a.p?esc(a.p.n):'The Copper Thread'}, piece ${j+1}"><img src="img/${a.i}.jpg" alt="" loading="lazy"${a.tall?' style="object-position:50% 0"':a.p?'':` style="object-position:${[80,70,48,76,32][j]}% 50%"`}><span>${a.p?a.p.n:['The Leap','The Cut','The Watcher','The Fox','The Bare Shoulder'][j]}</span></button>`).join('');
+  $('sL').textContent=s.l+'.';$('sA').style.visibility=s.d?'':'hidden';if(s.d)$('sA').textContent=`See all ${P.filter(p=>p.d.includes(s.d)).length} projects`;piece(n);adds()}
+function adds(){const on=svc.has(shown);$('sAdd').textContent=on?'Added. Remove':'Add to my application';$('sGo').hidden=!svc.size;$('sAdd').setAttribute('aria-pressed',on);document.querySelectorAll('[data-v]').forEach(b=>b.querySelector('span').textContent=svc.has(b.dataset.v)?'Added':'')}
+$('svc').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;clearTimeout(dw);show(b.dataset.v);const u=$('svc');if(u.scrollWidth>u.clientWidth+4)u.scrollTo({left:b.offsetLeft-u.offsetLeft-20,behavior:calm?'auto':'smooth'})};
+/* a short pause on a name previews it, so passing over the list does not flicker */
+let dw=0;$('svc').addEventListener('pointerover',e=>{clearTimeout(dw);if(e.pointerType!=='mouse'||innerWidth<=860)return;const b=e.target.closest('[data-v]');if(b)dw=setTimeout(()=>show(b.dataset.v),160)});$('svc').addEventListener('pointerleave',()=>clearTimeout(dw));
+$('svc').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const b=[...document.querySelectorAll('[data-v]')],x=b[(b.indexOf(document.activeElement)+d+b.length)%b.length];x.focus();show(x.dataset.v)});
+$('thumbs').onclick=e=>{const b=e.target.closest('[data-t2]');if(b&&+b.dataset.t2!==pi)piece(+b.dataset.t2)};
+$('stage').addEventListener('click',()=>{if(!$('stage').dataset.p)document.querySelector('.nav a[href="#your-brand-the-series"]').click()});
+$('sAdd').onclick=()=>{svc.has(shown)?svc.delete(shown):svc.add(shown);sealed=false;drum();draw()};
+$('sA').onclick=()=>{tab=S.find(s=>s.k===shown).d;lay()};
+$('dr').innerHTML=O.map(o=>`<button class="door" data-o="${o.k}" style="--d1:${o.a};--d2:${o.b}"><span class="w"><img src="img/${o.i}.jpg" alt="" loading="lazy"></span><b>${o.n}</b><strong>${o.v}</strong><small>${o.l}</small><u></u></button>`).join('');
+$('fs').innerHTML=S.map(s=>`<button type="button" data-s="${s.k}">${s.n}</button>`).join('');
+$('fd').innerHTML=O.map(o=>`<button type="button" data-o="${o.k}">${o.n}, ${o.v}</button>`).join('');
+
+/* the example series */
+const E=[
+{i:'silk',x:72,r:[74,74],n:'The Cut',q:'“Who is it for?”',l:'She cuts one length of copper silk, and will not say who ordered it.',f:'On the cutting table, under her hand.'},
+{i:'hero',x:48,r:[79,58],n:'The Watcher',q:'“You are being followed.”',l:'A stranger wears it into the bamboo. Something made of stone keeps its eyes closed.',f:'On her shoulder, as she turns.'},
+{i:'forest',x:80,r:[27,37],n:'The Leap',q:'“Jump.”',l:'Blades come out of the trees. She leaves the ground, and the silk leaves a moment later.',f:'In the air. You notice how it moves before you notice the sword.'},
+{i:'snow',x:72,r:[72,65],n:'The Fox',q:'“It isn’t hunting me.”',l:'Winter. A fox clears her in a single bound. It has seen that colour before.',f:'Sweeping through the snow, the warmest thing she owns.'},
+{i:'altar',x:30,r:[80,72],n:'The Offering',q:'“Leave what you love most.”',l:'She folds it at the foot of the altar, and walks out into the cold without it.',f:'Left behind.'},
+{i:'dawn',x:38,r:null,n:'The Bare Shoulder',q:'“Then who is wearing it now?”',l:'She reaches the temple roof at dawn. Across the valley, a flash of copper.',f:'Nowhere. It is the first week it is missing, and the week people go looking for it.'}];
+$('ph').insertAdjacentHTML('afterbegin',E.map(e=>`<img src="img/ib-${e.i}.jpg" alt="" loading="lazy" style="object-position:${e.x}% 50%">`).join(''));$('segs').innerHTML=E.map(()=>'<i></i>').join('');
+let ei=0,et=0,play=!calm,seen=false,hunt=false,elast=0;const eims=[...$('ph').querySelectorAll('img')],esg=[...$('segs').children];
+function epi(i){ei=(i+E.length)%E.length;et=0;const e=E[ei];eims.forEach((m,j)=>m.classList.toggle('on',j===ei));esg.forEach((g,j)=>g.className=j<ei?'was':j===ei?'now':'');$('sub').textContent=e.q;
+  $('ep').innerHTML=`<p class="w">Week ${ei+1}</p><h3>${e.n}</h3><p>${e.l}</p><p class="pl"><strong>Where the silk is:</strong> ${e.f}</p>`;const g=$('ring');g.classList.toggle('has',!!e.r);if(e.r){g.style.left=e.r[0]+'%';g.style.top=e.r[1]+'%'}}
+function beat(t){const d=Math.min(100,t-elast);elast=t;if(play&&seen&&!hunt&&!$('proj').open){et+=d/8000;if(et>=1)epi(ei+1)}esg[ei].style.setProperty('--q',et*100)}
+const pz=()=>$('exS').textContent=play?'Pause':'Play';
+$('tap').onclick=$('exN').onclick=()=>epi(ei+1);$('exP').onclick=()=>epi(ei-1);$('exS').onclick=()=>{play=!play;if(play&&hunt)$('exF').click();pz()};
+$('exF').onclick=()=>{hunt=!hunt;$('ph').classList.toggle('hunt',hunt);$('exF').setAttribute('aria-pressed',hunt);$('exF').textContent=hunt?'Stop looking':'Find the product'};
+new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.4}).observe($('ph'));epi(0);pz();
+const Q=[{k:'thread',n:'The Thread',m:'three months',c:13,l:'One season. The world, the cast and the voice, in a single story with an ending people will argue about.'},
+{k:'weave',n:'The Weave',m:'six months',c:26,l:'Two seasons. A second thread crosses the first, and what the audience says between episodes finds its way into the script.'},
+{k:'robe',n:'The Robe',m:'twelve months',c:52,l:'Four seasons, a full year. Launches, festivals and quiet weeks are all sewn into one long story that your brand can wear.'}];
+$('lens').innerHTML=Q.map(q=>`<button class="len" data-q="${q.k}"><span class="st" aria-hidden="true">${Array.from({length:q.c},(_,n)=>`<i style="--n:${n}"></i>`).join('')}</span><b>${q.n}</b><strong>${q.m[0].toUpperCase()+q.m.slice(1)}, ${q.c} episodes</strong><small>${q.l}</small><u></u></button>`).join('');
+$('fq').innerHTML=Q.map(q=>`<button type="button" data-q="${q.k}">${q.n}, ${q.m}</button>`).join('');
+
+/* one state, shown everywhere */
+const F=['nm','em','br','sy'],val=i=>$(i).value.trim(),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const names=()=>S.filter(s=>svc.has(s.k)).map((s,i)=>i&&!/^AI/.test(s.n)?s.n.toLowerCase():s.n);
+function letter(h){const x=(v,g)=>h?(v?esc(v):`<s>${g}</s>`):(v||g),low=names().map(n=>/^AI/.test(n)?n:n.toLowerCase()),o=O.find(o=>o.k===door);
+  return ['To the house,',`I am ${x(val('nm'),'your name')}. I am building ${x(val('br'),'your brand')}.`,`I have come for ${x(list(low),'something unforgettable')}.${o?` I would enter by ${o.n}, at ${o.v}.`:''}${ser?` And I want it told weekly: ${Q.find(q=>q.k===ser).n}, over ${Q.find(q=>q.k===ser).m}.`:''}`,
+  `When we have left the room, I want them to say: ${x(val('sy'),'the line nobody can shake')}`,...($('r1').checked?['I am ready to invest in it.']:[]),`Write to me at ${x(val('em'),'your email')}.`]}
+function draw(){
+  document.querySelectorAll('[data-s]').forEach(b=>{if(b.id!=='leadB')b.setAttribute('aria-pressed',svc.has(b.dataset.s))});
+  document.querySelectorAll('[data-o]').forEach(b=>{b.setAttribute('aria-pressed',door===b.dataset.o);const u=b.querySelector('u');if(u)u.textContent=door===b.dataset.o?'Your door is open':'Open this door'});
+  document.querySelectorAll('[data-q]').forEach(b=>{b.setAttribute('aria-pressed',ser===b.dataset.q);const u=b.querySelector('u');if(u)u.textContent=ser===b.dataset.q?'In your application':'Choose this length'});
+  adds();
+  $('letter').innerHTML=letter(true).map(p=>`<p>${p}</p>`).join('')+'<svg class="seal" viewBox="0 0 62 62" role="img" aria-label="Wax seal"><path d="M31 2c9 0 12 4 18 9s11 11 11 20-5 13-9 19-11 10-20 10-15-3-20-9S2 41 2 31 6 17 11 11 22 2 31 2Z" fill="#8f2f1a"/><circle cx="31" cy="31" r="21" fill="none" stroke="#c4603f"/><path d="M17 31Q31 19 45 31M17 31Q31 42 45 31" fill="none" stroke="#f0c0a4" stroke-width="1.6"/></svg>';
+  $('letter').classList.toggle('done',sealed);const no=$('r2').checked;$('notyet').hidden=!no;$('go').hidden=no||sealed;$('send').hidden=!sealed||no;
+  const o=O.find(o=>o.k===door),t=[...names(),...(o?[o.n]:[]),...(ser?[Q.find(q=>q.k===ser).n]:[])];$('pillT').textContent=t.length>2?`${t.length} choices made`:t.join(', ');pill();lay();
+  if(sealed)$('mail').href='mailto:hello@imperialbuddha.com?subject='+encodeURIComponent('An application from '+val('br'))+'&body='+encodeURIComponent(letter().join('\n\n'))
+}
+let atForm=false;const pill=()=>$('pill').classList.toggle('off',atForm||!(svc.size||door||ser));
+const near2=new Set,pio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?near2.add(e.target):near2.delete(e.target));atForm=near2.size>0;pill()});pio.observe($('apply'));pio.observe($('desk'));pio.observe(document.querySelector('footer'));
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-s]'),o=e.target.closest('[data-o]'),p=e.target.closest('[data-p]');
+  if(s){const k=s.dataset.s;svc.has(k)?svc.delete(k):svc.add(k);sealed=false;drum();draw()}
+  if(o){door=door===o.dataset.o?'':o.dataset.o;sealed=false;drum();draw()}
+  const q=e.target.closest('[data-q]');if(q){ser=ser===q.dataset.q?'':q.dataset.q;sealed=false;drum();draw()}
+  if(p)open(p.dataset.p)});
+$('form').addEventListener('input',()=>{sealed=false;$('err').textContent='';F.forEach(i=>$(i).removeAttribute('aria-invalid'));draw()});
+$('form').onsubmit=e=>{e.preventDefault();if($('r2').checked)return;
+  const bad=!val('nm')?['nm','Add your name so we know who is knocking.']:!/^\S+@\S+\.\S+$/.test(val('em'))?['em','Add an email we can write back to.']:!val('br')?['br','Tell us the brand and what it does.']:!$('r1').checked?['r1','Tell us whether you are ready to invest.']:null;
+  if(bad){$(bad[0]).setAttribute('aria-invalid',true);$('err').textContent=bad[1];$(bad[0]).focus();return}
+  sealed=true;draw();bowl();$('mail').focus()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(letter().join('\n\n'));$('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('letter'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected, now copy it'}setTimeout(()=>$('copy').textContent='Copy the letter',2600)};
+
+/* project reel */
+const dl=$('proj'),reel=$('reel');let cur=0;
+function open(k){
+  cur=P.findIndex(p=>p.k===k);const p=P[cur],n=P[(cur+1)%P.length];dl.style.setProperty('--c',p.c);
+  reel.innerHTML=`<div id="brief"><h2 id="pT">${p.n}</h2><p class="i">${p.t}</p><dl><dt>What they wanted</dt><dd>${p.a}</dd><dt>What we delivered</dt><dd>${p.z}</dd><dt>Disciplines</dt><dd><ul>${[...p.d].map(d=>`<li>${D[d]}</li>`).join('')}</ul></dd></dl></div>`
+  +p.o.map((i,j)=>{const[w,h]=R[p.k][i-1];return`<figure class="pic" style="--r:${(w/h).toFixed(4)}"><img src="img/${p.k}-${i}.jpg" alt="${esc(p.n)}, plate ${j+1}" loading="${j<3?'eager':'lazy'}"></figure>`}).join('')
+  +(R[p.k+'-web']?`<figure class="web"><img src="img/${p.k}-web.jpg" alt="The ${esc(p.n)} website, scrolling" loading="lazy"></figure>`:'')
+  +`<div id="after"><h3>Want something this deliberate?</h3><button class="btn solid" id="want">Begin an application</button><button class="txt" id="nextP">Next: ${n.n}</button></div>`;
+  if(!dl.open){dl.showModal();document.documentElement.style.overflow='hidden'}reel.scrollLeft=0;meter();reel.focus({preventScroll:true});
+  $('nextP').onclick=()=>open(n.k);
+  $('want').onclick=()=>{({b:'brand',p:'pack',m:'mkt',w:'web'});for(const d of p.d)svc.add({b:'brand',p:'pack',m:'mkt',w:'web'}[d]);sealed=false;draw();dl.close();$('apply').scrollIntoView()};
+}
+dl.addEventListener('close',()=>{document.documentElement.style.overflow='';reel.innerHTML=''});$('shut').onclick=()=>dl.close();
+const meter=()=>$('pbar').style.setProperty('--p',reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth));reel.addEventListener('scroll',meter);
+if(matchMedia('(hover:none)').matches)reel.classList.add('snap');
+let aim=0,run=0;const glide=()=>{const d=aim-reel.scrollLeft;if(Math.abs(d)<1.5||!dl.open){run=0;return}reel.scrollLeft+=d*.16+Math.sign(d)*.6;requestAnimationFrame(glide)};
+const to=x=>{aim=cl(x,0,reel.scrollWidth-reel.clientWidth);if(calm){reel.scrollLeft=aim;return}if(!run){run=1;glide()}};
+reel.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const b=e.target.closest('#brief');if(b&&b.scrollHeight>b.clientHeight+2)return;e.preventDefault();to((run?aim:reel.scrollLeft)+e.deltaY*1.6)},{passive:false});
+const step=s=>{const g=parseFloat(getComputedStyle(reel).paddingLeft),x=[...reel.children].map(c=>c.offsetLeft-g),c=run?aim:reel.scrollLeft;to(s>0?x.find(v=>v>c+8)??1e6:x.findLast(v=>v<c-8)??0)};
+$('nx').onclick=()=>step(1);$('pv').onclick=()=>step(-1);dl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+
+/* the results: five signs, then a flower for each patron.
+   A sign shows a number only when "fig" holds a real one. To add one: fig:{to:85000,f:v=>...}, unit:'people following' */
+let rCur=-1;
+{
+const N=n=>Math.round(n).toLocaleString('en-GB'),IM={biscotti:'biscotti-1'},rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+/* growth in "brand presence and awareness", as stated in the Imperial Buddha portfolio */
+const UP={biscotti:200,tresuvie:150,naddict:100,luume:100};
+const M=[
+{k:'eye',n:'Brand recognition',c:'#10261e',p:'biscotti',a:30,b:90,fig:{to:200,f:v=>'+'+N(v)+'%'},unit:'increase in brand presence and awareness for Biscottilicious.'},
+{k:'lan',n:'Social following',c:'#3a0b13',a:1000,b:84000,say:'A crowd that looks up.',unit:'The measure: people who choose to follow, and stay.'},
+{k:'knot',n:'Trust',c:'#141a34',a:18,b:100,say:'They come back.',unit:'The measure: customers who return without being asked.'},
+{k:'mount',n:'Revenue',c:'#43200f',v:[100,140,190,255,340],say:'The climb that pays.',unit:'The measure: monthly revenue, from launch to month twelve.'},
+{k:'gate',n:'Market acceptance',c:'#26121f',a:0,b:12,say:'Every yes opens a gate.',unit:'The measure: the shops and countries that carry the name.'}];
+const IC={eye:'<path d="M3 15Q15 3 27 15Q15 27 3 15"/><circle cx="15" cy="15" r="4"/>',lan:'<path d="M10 7h10M9 9q-3 6 0 13h12q3-7 0-13zM15 3v4M15 22v5M12 9q-1 6 0 13M18 9q1 6 0 13"/>',knot:'<path d="M15 3l12 12-12 12L3 15zM9 9l12 12M21 9L9 21"/>',mount:'<path d="M2 25L11 11l5 6 5-10 7 18zM21 7V3l4 1.6-4 1.6"/>',gate:'<path d="M3 7q12 3 24 0M5 12h20M8 8v19M22 8v19"/>'};
+const T={
+eye:{build(m){return`<defs><clipPath id="r-ce"><path id="r-lid"/></clipPath><clipPath id="r-ci"><circle cx="300" cy="280" r="104"/></clipPath></defs><g clip-path="url(#r-ce)"><rect width="600" height="560" fill="#f3f1e8"/>${Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180;return`<line x1="${300+110*Math.cos(a)}" y1="${280+110*Math.sin(a)}" x2="${300+(i%2?140:152)*Math.cos(a)}" y2="${280+(i%2?140:152)*Math.sin(a)}" stroke="#2f6b52" stroke-width="5"/>`}).join('')}<circle cx="300" cy="280" r="107" fill="#0c1512"/><image href="img/${IM[m.p]}.jpg" x="180" y="170" width="240" height="220" preserveAspectRatio="xMidYMid slice" clip-path="url(#r-ci)"/><circle cx="262" cy="238" r="13" fill="#fff" opacity=".85"/></g><path id="r-lidL" fill="none" stroke="#fff" stroke-width="3"/><path id="r-lidB" fill="none" stroke="#c4703c" stroke-width="2" stroke-dasharray="3 8"/><text id="r-eT" text-anchor="middle" x="300"></text>`},
+  go(m,t){const h=v=>12+v/100*248,d=o=>`M20 280Q300 ${280-2*o*.98} 580 280Q300 ${280+2*o*.98} 20 280Z`,o=h(m.a+(m.b-m.a)*t)*t+4;$('r-lid').setAttribute('d',d(o));$('r-lidL').setAttribute('d',d(o));$('r-lidB').setAttribute('d',d(h(m.a)));const e=$('r-eT');e.setAttribute('y',Math.max(18,280-h(m.b)-14));e.textContent=t>.9?'Dotted line: where they started':''}},
+lan:{build(m){const each=[10,50,100,250,500,1000,2500,5000,10000,50000,100000,1e6].find(e=>m.b/e<=110)||1e7,n=Math.max(1,Math.round(m.b/each)),n0=Math.max(1,Math.round(m.a/each)),r=rnd(77);this.n=n;this.n0=Math.min(n0,n);
+  this.L=Array.from({length:n},(_,i)=>{const z=.32+.68*Math.pow(r(),1.8);return{x:30+r()*540,y:20+r()*440,z:i?z:1.25,w:r()*6}}).map((l,i)=>i?l:{...l,x:300,y:300});
+  return`<defs><radialGradient id="r-gl"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient><linearGradient id="r-lb" x2="0" y2="1"><stop stop-color="#e8622c"/><stop offset=".62" stop-color="#ffd07a"/><stop offset="1" stop-color="#ffedc2"/></linearGradient><g id="r-ln"><circle r="46" fill="url(#r-gl)"/><path d="M-15-20Q-22 2-13 22H13Q22 2 15-20Q0-27-15-20Z" fill="url(#r-lb)"/><path d="M-13 22H13" stroke="#7a2412" stroke-width="3"/><path d="M-5-23Q-8 0-4 22M5-23Q8 0 4 22" stroke="#b7441b" fill="none" opacity=".55"/></g></defs>${this.L.map(()=>'<use href="#r-ln"/>').join('')}`},
+  go(m,t,el){const u=el.querySelectorAll('use'),show=this.n0+(this.n-this.n0)*t;u.forEach((e,i)=>{const l=this.L[i],k=i<this.n0?1:cl(show-i+1),y=l.y+(1-ez(cl((t*1.5-i/this.n*.5))))*300*(i<this.n0?.25:1);e.setAttribute('transform',`translate(${l.x+Math.sin(l.w+t*5)*9} ${y}) scale(${l.z})`);e.style.opacity=k*(.45+.55*l.z)})}},
+knot:{build(){return`<path id="r-kB" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="13"/><path id="r-kS" fill="none" stroke="#0c1024" stroke-width="22" pathLength="1000"/><path id="r-kA" fill="none" stroke="#c4703c" stroke-width="13" stroke-linecap="round" pathLength="1000"/><path id="r-kC" fill="none" stroke="#ffd9b0" stroke-width="2" stroke-opacity=".7" pathLength="1000"/>`},
+  go(m,t){const loose=1-t,pt=[];for(let i=0;i<=360;i++){const a=i/360*Math.PI*2,x=Math.sin(3*a+Math.PI/2+loose*.5),y=Math.sin(4*a),u=(x-y)*.707,v=(x+y)*.707,w=loose*26*Math.sin(a*7);pt.push(`${(300+u*182+w).toFixed(1)} ${(262+v*172+w*.6).toFixed(1)}`)}const d='M'+pt.join('L')+'Z',f=(m.a+(m.b-m.a)*t)*10*Math.min(1,.15+t);for(const i of['r-kB','r-kA','r-kC','r-kS'])$(i).setAttribute('d',d);for(const i of['r-kA','r-kC','r-kS'])$(i).setAttribute('stroke-dasharray',`${f} 1000`)}},
+mount:{build(m){const mx=Math.max(...m.v,1),X=[50,175,300,425,540],Y=m.v.map(v=>470-v/mx*360);this.X=X;this.Y=Y;
+  /* rugged between the points, exact at them */
+  const r=rnd(9),P=[];X.forEach((x,i)=>{P.push([x,Y[i]]);if(i<4)for(const f of[.25,.5,.75])P.push([x+(X[i+1]-x)*f,Y[i]+(Y[i+1]-Y[i])*f+(r()-.5)*20])});this.P=P;const ln=P.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L');
+  return`<defs><clipPath id="r-cm"><rect id="r-cr" y="-40" height="640"/></clipPath><linearGradient id="r-mg" x2="0" y2="1"><stop stop-color="#f0a35e"/><stop offset=".5" stop-color="#9a4a22"/><stop offset="1" stop-color="#43200f"/></linearGradient></defs><circle cx="430" cy="150" r="74" fill="#ffd9a0" opacity=".16"/><path d="M0 470L90 330 170 400 280 250 380 360 470 210 600 380V470Z" fill="#fff" opacity=".05"/><path d="M0 470L60 410 150 440 250 350 350 420 450 310 600 430V470Z" fill="#fff" opacity=".06"/><g clip-path="url(#r-cm)"><path d="M50 470L${ln}L600 ${Y[4]+44}V470Z" fill="url(#r-mg)"/><path d="M${ln}" fill="none" stroke="#ffe3bd" stroke-width="3" stroke-linejoin="round"/></g><path d="M20 470H600" stroke="#fff" stroke-opacity=".5"/>${X.map((x,i)=>`<g class="mk"><circle cx="${x}" cy="${Y[i]}" r="4" fill="#fff"/></g>`).join('')}<g id="r-tm" transform="translate(${X[4]} ${Y[4]})"><path d="M-30 0V-6H30V0ZM-22-6V-22H22V-6ZM-34-22Q0-34 34-22L24-33Q0-40-24-33ZM-14-34V-44H14V-34ZM-24-44Q0-56 24-44L0-66Z" fill="#ffe9c9"/></g><g id="r-cb"><circle r="15" fill="#fff" opacity=".22"/><circle r="6.5" fill="#fff"/></g>`},
+  go(m,t,el){const x=50+490*t;$('r-cr').setAttribute('width',x+(t>.99?70:0));let y=this.Y[0];for(let i=0;i<this.P.length-1;i++){const[a,b]=this.P[i],[c,d]=this.P[i+1];if(x>=a)y=b+(d-b)*cl((x-a)/(c-a))}$('r-cb').setAttribute('transform',`translate(${x} ${y-9})`);el.querySelectorAll('.mk').forEach((g,i)=>g.style.opacity=x>=this.X[i]-2?1:.25);$('r-tm').style.opacity=seg(t,.9,1);$('r-cb').style.opacity=1-seg(t,.94,1)}},
+gate:{build(m){const n=cl(Math.round(m.b),1,48);this.n=n;const c=n<4?n:Math.ceil(Math.sqrt(n*1.25)),r=Math.ceil(n/c),w=Math.min(560/c,150),h=Math.min(500/r,190),ox=300-c*w/2,oy=262-r*h/2;
+  return`<defs><linearGradient id="r-lt" x2="0" y2="1"><stop stop-color="#ffcf87"/><stop offset="1" stop-color="#fff3d6"/></linearGradient></defs>${Array.from({length:n},(_,i)=>{const last=(i/c|0)===r-1?(n-(r-1)*c):c,x=ox+(i%c)*w+(c-last)*w/2+w*.13,y=oy+(i/c|0)*h+h*.1,W=w*.74,H=h*.8,q=H*.17;return`<g class="gt"><rect class="li" x="${x+W*.1}" y="${y+q}" width="${W*.8}" height="${H-q}" fill="url(#r-lt)"/><rect class="dl" x="${x+W*.1}" y="${y+q}" width="${W*.4}" height="${H-q}" fill="#5d1f1a" stroke="#0006"/><rect class="dr" x="${x+W*.5}" y="${y+q}" width="${W*.4}" height="${H-q}" fill="#5d1f1a" stroke="#0006" data-e="${x+W*.9}"/><path d="M${x-W*.08} ${y+q*.1}Q${x+W/2} ${y+q*.72} ${x+W*1.08} ${y+q*.1}L${x+W*1.02} ${y+q*.62}Q${x+W/2} ${y+q*1.05} ${x-W*.02} ${y+q*.62}ZM${x+W*.02} ${y+q*.7}H${x+W*.12}V${y+H}H${x+W*.02}ZM${x+W*.88} ${y+q*.7}H${x+W*.98}V${y+H}H${x+W*.88}Z" fill="#c2412d"/></g>`}).join('')}`},
+  go(m,t,el){const s=m.a+(this.n-m.a)*t;el.querySelectorAll('.gt').forEach((g,i)=>{const k=ez(cl(s-i)),w=1-k*.84,[li,dl,dr]=g.children;dl.style.transform=`scaleX(${w})`;dl.style.transformOrigin=`${dl.getAttribute('x')}px 0`;dr.style.transform=`scaleX(${w})`;dr.style.transformOrigin=`${dr.dataset.e}px 0`;li.style.opacity=.25+.75*k;g.style.opacity=.42+.58*k})}}};
+$('r-rail').innerHTML=M.map((m,i)=>`<button data-i="${i}" aria-label="${m.n}"><svg viewBox="0 0 30 30" aria-hidden="true">${IC[m.k]}</svg><span>${m.n}</span></button>`).join('');
+$('r-gx').innerHTML=M.map(m=>`<svg id="g-${m.k}" viewBox="0 0 600 560" aria-hidden="true"></svg>`).join('');M.forEach(m=>$('g-'+m.k).innerHTML=T[m.k].build(m));
+$('r-four').innerHTML=Object.entries(UP).map(([k,v])=>`<button data-p="${k}"><img src="img/${k}-1.jpg" alt="" loading="lazy"><span><b>+${v}%</b><span>${by(k).n}</span></span></button>`).join('');
+let last=-1,sm=-1;const rail=[...$('r-rail').children];
+function face(i){rCur=i;const m=M[i];$('r-pin').style.setProperty('--c',m.c);$('r-mN').textContent=m.n;$('r-unit').textContent=m.unit;$('r-big').classList.toggle('say',!m.fig);if(!m.fig)$('r-big').textContent=m.say;$('r-four').hidden=i>0;$('r-gx').setAttribute('aria-label',m.n);
+  M.forEach((x,j)=>$('g-'+x.k).classList.toggle('on',j===i));rail.forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+face(0);$('r-big').textContent=M[0].fig.f(M[0].fig.to);
+(function turn(){const r=$('res').getBoundingClientRect(),H=innerHeight;if(r.height&&r.top<H&&r.bottom>0){const t=cl(-r.top/(r.height-H))*5;if(sm<0||calm||Math.abs(t-sm)>1.5)sm=t;else sm+=(t-sm)*.13;
+  if(Math.abs(sm-last)>.0004){last=sm;const i=Math.min(4,sm|0),q=sm-i,k=ez(seg(q,.03,.66)),m=M[i];if(i!==rCur)face(i);T[m.k].go(m,k,$('g-'+m.k));if(m.fig)$('r-big').textContent=m.fig.f(m.fig.to*k);rail.forEach((b,j)=>b.style.setProperty('--p',j<i?1:j>i?0:q))}}else{sm=-1;last=-1}requestAnimationFrame(turn)})();
+$('r-rail').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=$('res'),H=innerHeight;scrollTo({top:s.getBoundingClientRect().top+scrollY+(+b.dataset.i+.8)/5*(s.offsetHeight-H),behavior:'instant'})};
+/* flowers: a full petal for each discipline we built */
+const AX=[['b','Brand design'],['p','Packaging'],['m','Marketing'],['w','Website']],CO=['#2f6b52','#b3222f','#c4703c','#33448f'],pet='M0 0C-104-44-98-150 0-210C98-150 104-44 0 0Z';let sel='naddict',out=calm;
+const flower=p=>AX.map(([d],i)=>`<g transform="rotate(${i*90-45})"><path class="ptl" data-k="${p.d.includes(d)?1:.2}" style="--k:${out?(p.d.includes(d)?1:.2):.05};transition-delay:${i*90}ms" d="${pet}" fill="${p.d.includes(d)?CO[i]:'#cfccc2'}" fill-opacity=".84" stroke="#fafaf7" stroke-width="3" vector-effect="non-scaling-stroke"/></g>`).join('')+'<circle r="13" fill="#f0c795"/>';
+function read(k){sel=k;const p=by(k);$('r-lot').innerHTML=flower(p)+AX.map(([d,n],i)=>{const x=i===0||i===3?-1:1,y=i<2?-1:1;return p.d.includes(d)?`<text x="${(i===0||i===3?-1:1)*168}" y="${(i===0||i===1?-1:1)*172+5}" text-anchor="${x<0?'end':'start'}">${n}</text>`:''}).join('');
+  $('r-sum').innerHTML=`<b>${p.n}</b>${p.s}${UP[k]?`<br><strong>+${UP[k]}%</strong> brand presence and awareness`:''}<br><button class="txt" data-p="${k}">See the project</button>`;[...$('r-buds').children].forEach(b=>b.dataset.f===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+$('r-buds').innerHTML=P.map(p=>`<button data-f="${p.k}"><svg viewBox="-160 -160 320 320" aria-hidden="true">${flower(p)}</svg><span>${p.n}</span></button>`).join('');read(sel);
+$('r-buds').onclick=e=>{const b=e.target.closest('[data-f]');if(b)read(b.dataset.f)};
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){out=true;document.querySelectorAll('.ptl').forEach(p=>p.style.setProperty('--k',p.dataset.k));o.disconnect()}},{threshold:.25}).observe($('bloom'));
+}
+
+/* pages: the eye closes on one and opens on the next */
+const PG={'the-results':'p-results','your-brand-the-series':'p-sutra','sixty-second-sutra':'p-sutra','what-the-house-believes':'p-house'},pages=[...document.querySelectorAll('.page')],kept={};let here='p-home',busy=false;
+const home4=h=>{if(!h)return'p-home';if(PG[h])return PG[h];const e=$(h);return e?(e.closest('.page')?.id||here):'p-home'};
+function put(p,h,y){kept[here]=scrollY;here=p;$(p==='p-results'?'slotR':'slotH').append($('results'));pages.forEach(g=>g.hidden=g.id!==p);scenes.forEach(s=>{s.v=-1;s.q=0});document.body.classList.remove('up');
+  const e=!PG[h]&&h&&$(h);if(y!=null)scrollTo({top:y,behavior:'instant'});else if(e)e.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});lastY=scrollY;marks()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;const h=a.getAttribute('href').slice(1),p=home4(h);
+  if(p===here){if(PG[h]){e.preventDefault();scrollTo({top:0})}return}
+  e.preventDefault();if(busy)return;busy=true;const go=()=>{put(p,h);if(location.hash.slice(1)!==h){mine=h;location.hash=h}};if(calm){go();busy=false;return}
+  $('blink').classList.add('on');bowl();setTimeout(()=>{go();setTimeout(()=>{$('blink').classList.remove('on');busy=false},140)},440)});
+let mine=null;addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h===mine){mine=null;return}const p=home4(h);if(p!==here)put(p,h,kept[p])});
+/* the menu shows where you are */
+const navs=[...document.querySelectorAll('.nav a')],spots=['who','flight','build','universe','offer'];let at='';
+function marks(){let k=Object.keys(PG).find(h=>PG[h]===here)||'';if(here==='p-home')for(const i of spots)if($(i).getBoundingClientRect().top<innerHeight*.5)k=i==='flight'?'work':i;if($('apply').getBoundingClientRect().top<innerHeight*.5)k='apply';if(k===at)return;at=k;navs.forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+addEventListener('scroll',marks,{passive:true});
+
+/* start, putting back anything typed before a page update */
+function start(d={}){(d.svc||[]).forEach(k=>svc.add(k));door=d.door||'';ser=d.ser||'';F.forEach(i=>{if(d[i])$(i).value=d[i]});if(d.rd)$(d.rd).checked=true;show('brand');draw();const h=location.hash.slice(1);if(h)put(home4(h),h);marks();requestAnimationFrame(frame)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({svc:[...svc],door,ser,rd:$('r1').checked?'r1':$('r2').checked?'r2':'',...Object.fromEntries(F.map(i=>[i,$(i).value]))}));
+if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+</script>
+</body></html>
