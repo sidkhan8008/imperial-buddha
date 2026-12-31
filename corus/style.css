@@ -1,0 +1,24 @@
+body{margin:0;background:#fff}
+a{color:#00737B}a:hover{color:#10264A}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #00818A;outline-offset:3px}
+h1,h2,h3,p{text-wrap:balance}
+.panel{min-height:600px}
+.shot{min-height:600px}
+@media(max-width:760px){
+.panel{flex-direction:column;min-height:590px}
+.panel .copy{flex:none!important;padding:30px 24px 22px!important}
+.shot{flex:1 1 auto!important;min-height:290px}
+.heroshot{height:440px!important}
+.quick{grid-template-columns:minmax(0,1fr)!important}
+.quick a{flex-direction:row!important;align-items:center;padding:15px 0!important}
+.navlink{display:none!important}
+.menu,.split{grid-template-columns:minmax(0,1fr)!important}
+.split{padding-top:80px!important}
+.menu{gap:18px!important;padding:16px 24px 24px!important;max-height:calc(100vh - 110px);overflow-y:auto}
+.stay{position:static!important}
+.step{flex-direction:column;min-height:480px!important}
+.step .copy{flex:none!important;padding:36px 24px 0!important}
+.step .art{flex:1 1 auto!important;padding:8px 24px 36px!important}
+.step svg{width:190px!important}
+}
+[hidden]{display:none!important}
